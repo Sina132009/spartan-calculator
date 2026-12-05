@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spartan Calculator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0b1019;
+  --panel: #141d2b;
+  --panel2: #1b2738;
+  --gold: #e9b95b;
+  --text: #f3f5fa;
+  --muted: #929fb2;
+  --border: #29374b;
+  --green: #43c994;
+  --red: #ed7777;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -15%, #26354c 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Vazirmatn, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 38px 15px 24px;
+}
+
+.logo {
+  width: 62px;
+  height: 62px;
+  margin: auto auto 12px;
+  border: 1px solid #82652f;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 30px;
+  background: linear-gradient(145deg,#29364a,#121925);
+  box-shadow: 0 8px 30px #0005;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 0;
+  color: var(--gold);
+}
+
+header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.container {
+  width: min(920px, 94%);
+  margin: auto;
+  padding-bottom: 45px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 14px 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #342b1b;
+}
+
+.card {
+  background: linear-gradient(145deg,#192536,#111a27);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 21px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 17px;
+}
+
+.section-title span {
+  color: var(--gold);
+  margin-left: 8px;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+select, input {
+  width: 100%;
+  background: #0e1724;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+select:focus, input:focus {
+  border-color: var(--gold);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mode {
+  padding: 15px 8px;
+  border: 1px solid var(--border);
+  background: #101a28;
+  color: var(--muted);
+  border-radius: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mode.active {
+  border-color: var(--green);
+  color: var(--green);
+  background: #17332e;
+}
+
+.mode strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.mode small {
+  font-size: 11px;
+}
+
+.notice {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+.resource {
+  padding: 16px 8px;
+  background: #101a28;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  text-align: center;
+}
+
+.resource small {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+}
+
+.resource strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 8px;
+  direction: ltr;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.total-box {
+  text-align: center;
+  background: #282519;
+  border: 1px solid #66532b;
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 15px;
+}
+
+.total-box small { color: var(--muted); }
+.total-box strong {
+  display: block;
+  color: var(--gold);
+  font-size: 24px;
+  margin-top: 4px;
+}
+
+.hidden { display: none !important; }
+
+.message {
+  background: #30251a;
+  color: var(--gold);
+  border: 1px solid #72572b;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #101a28;
+}
+
+.remove {
+  background: #45232a;
+  border: 0;
+  color: #ff9292;
+  border-radius: 9px;
+  height: 43px;
+  width: 38px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.primary {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(120deg,#d6a64b,#f1cd7b);
+  color: #17130c;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #263448;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.inventory-results {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+footer {
+  text-align: center;
+  color: #657286;
+  font-size: 11px;
+  padding: 18px;
+}
+
+@media(max-width:600px) {
+  header { padding-top: 25px; }
+  h1 { font-size: 21px; }
+  .card { padding: 15px; }
+  .item-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .item-row .item-name { grid-column: span 2; }
+  .item-row .remove { width: 100%; }
+  .resource strong { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♜</div>
+  <h1>SPARTAN CALCULATOR</h1>
+  <p>ماشین حساب حرفه‌ای Call of Spartan</p>
+</header>
+
+<main class="container">
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPage('troops',this)">
+      ⚔️ محاسبه ساخت نیرو
+    </button>
+    <button class="tab" onclick="showPage('inventory',this)">
+      📦 موجودی آیتم‌ها
+    </button>
+  </div>
+
+  <!-- TROOP CALCULATOR -->
+
+  <section id="troops">
+
+    <div class="card">
+      <h2 class="section-title"><span>01</span> انتخاب دسته نیرو</h2>
+      <label>نوع نیرو</label>
+      <select id="troopType" onchange="calculate()">
+        <option value="cavalry">سواره نظام</option>
+        <option value="archer">کماندار</option>
+        <option value="infantry">پیاده نظام</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title"><span>02</span> انتخاب سطح نیرو</h2>
+      <label>Tier نیرو</label>
+      <select id="tier" onchange="calculate()">
+        <option value="T1">T1</option>
+        <option value="T2">T2</option>
+        <option value="T3">T3</option>
+        <option value="T4">T4</option>
+        <option value="T5">T5</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title"><span>03</span> روش ساخت</h2>
+
+      <div class="modes">
+        <button class="mode active" id="normal"
+          onclick="setMode('normal')">
+          <strong>حالت عادی</strong>
+          <small>بدون تخفیف</small>
+        </button>
+
+        <button class="mode" id="alliance"
+          onclick="setMode('alliance')">
+          <strong>اتحاد سرور</strong>
+          <small>۵٪ تخفیف منابع</small>
+        </button>
+      </div>
+
+      <p class="notice">
+        تخفیف اتحاد سرور روی چوب، آهن و طلا اعمال می‌شود.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title"><span>04</span> تعداد نیرو</h2>
+      <label>تعداد نیروهایی که می‌خواهید بسازید</label>
+      <input id="quantity" type="number" min="0"
+        value="1000" oninput="calculate()">
+    </div>
+
+    <div id="troopResult" class="card">
+      <h2 class="section-title">نتیجه محاسبات</h2>
+
+      <div id="calculated" class="hidden">
+        <div class="total-box">
+          <small>تعداد کل نیرو</small>
+          <strong id="totalTroops">0</strong>
+        </div>
+
+        <div class="result">
+          <div class="resource">
+            <small>🪵 چوب</small>
+            <strong id="wood">0</strong>
+          </div>
+          <div class="resource">
+            <small>⛓️ آهن</small>
+            <strong id="iron">0</strong>
+          </div>
+          <div class="resource">
+            <small>🪙 طلا</small>
+            <strong id="gold">0</strong>
+          </div>
+        </div>
+
+        <p class="notice" id="modeDescription"></p>
+      </div>
+
+      <div id="missing" class="message hidden">
+        اطلاعات هزینه ساخت این مدل هنوز به ماشین حساب اضافه نشده است.
+      </div>
+
+      <div id="invalid" class="message hidden">
+        لطفاً تعداد معتبر و بزرگ‌تر از صفر وارد کنید.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- INVENTORY CALCULATOR -->
+
+  <section id="inventory" class="hidden">
+
+    <div class="card">
+      <h2 class="section-title"><span>01</span> موجودی آیتم‌ها</h2>
+      <p class="notice">
+        نام آیتم، تعداد و ارزش هر آیتم را وارد کنید.
+        می‌توانید برای هر آیتم واحد جداگانه انتخاب کنید.
+      </p>
+
+      <div id="items"></div>
+
+      <button class="secondary" style="width:100%"
+        onclick="addItem()">
+        ＋ افزودن آیتم جدید
+      </button>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title"><span>02</span> مجموع موجودی</h2>
+      <div id="inventoryResults" class="inventory-results">
+        <div class="message">هنوز آیتمی وارد نشده است.</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  SPARTAN CALCULATOR · Version 1.0
+</footer>
+
+<script>
+
+// اطلاعات هزینه ساخت هر واحد نیرو
+// ترتیب منابع: چوب، آهن، طلا
+
+const troopData = {
+  cavalry: {
+    T3: { wood:120, iron:80, gold:8 },
+    T4: { wood:800, iron:600, gold:400 }
+  },
+
+  archer: {
+    T3: { wood:0, iron:198, gold:8 },
+    T4: { wood:0, iron:1300, gold:400 }
+  },
+
+  infantry: {
+    T3: { wood:198, iron:0, gold:8 },
+    T4: { wood:1300, iron:0, gold:400 }
+  }
+};
+
+let mode = "normal";
+
+// تغییر صفحه
+function showPage(page, button) {
+  document.getElementById("troops").classList.toggle(
+    "hidden", page !== "troops"
+  );
+
+  document.getElementById("inventory").classList.toggle(
+    "hidden", page !== "inventory"
+  );
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+// تغییر روش ساخت
+function setMode(value) {
+  mode = value;
+
+  document.getElementById("normal").classList.toggle(
+    "active", value === "normal"
+  );
+
+  document.getElementById("alliance").classList.toggle(
+    "active", value === "alliance"
+  );
+
+  calculate();
+}
+
+// فرمت اعداد
+function formatNumber(value) {
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 2
+  }).format(value);
+}
+
+// محاسبه هزینه ساخت نیرو
+function calculate() {
+
+  const type = document.getElementById("troopType").value;
+  const tier = document.getElementById("tier").value;
+  const quantity = Number(document.getElementById("quantity").value);
+
+  const calculated = document.getElementById("calculated");
+  const missing = document.getElementById("missing");
+  const invalid = document.getElementById("invalid");
+
+  calculated.classList.add("hidden");
+  missing.classList.add("hidden");
+  invalid.classList.add("hidden");
+
+  if (!Number.isFinite(quantity) || quantity <= 0) {
+    invalid.classList.remove("hidden");
+    return;
+  }
+
+  const unit = troopData[type]?.[tier];
+
+  if (!unit) {
+    missing.classList.remove("hidden");
+    return;
+  }
+
+  const discount = mode === "alliance" ? 0.95 : 1;
+
+  const wood = quantity * unit.wood * discount;
+  const iron = quantity * unit.iron * discount;
+  const gold = quantity * unit.gold * discount;
+
+  document.getElementById("totalTroops").textContent =
+    formatNumber(quantity);
+
+  document.getElementById("wood").textContent =
+    formatNumber(wood);
+
+  document.getElementById("iron").textContent =
+    formatNumber(iron);
+
+  document.getElementById("gold").textContent =
+    formatNumber(gold);
+
+  document.getElementById("modeDescription").textContent =
+    mode === "alliance"
+    ? "تخفیف ۵ درصدی اتحاد سرور اعمال شده است."
+    : "هزینه‌ها بر اساس حالت عادی محاسبه شده‌اند.";
+
+  calculated.classList.remove("hidden");
+}
+
+// بخش موجودی آیتم‌ها
+
+const units = [
+  "عدد",
+  "چوب",
+  "آهن",
+  "طلا",
+  "دقیقه",
+  "ساعت",
+  "روز"
+];
+
+function addItem() {
+
+  const container = document.getElementById("items");
+
+  const row = document.createElement("div");
+  row.className = "item-row";
+
+  row.innerHTML = `
+    <div class="item-name">
+      <label>نام آیتم</label>
+      <input type="text" class="item-title"
+        placeholder="مثلاً بسته چوب">
+    </div>
+
+    <div>
+      <label>تعداد</label>
+      <input type="number" min="0" value="1"
+        class="item-count">
+    </div>
+
+    <div>
+      <label>ارزش هر آیتم</label>
+      <input type="number" min="0" value="0"
+        class="item-value">
+    </div>
+
+    <div>
+      <label>واحد</label>
+      <select class="item-unit">
+        ${units.map(unit =>
+          `<option value="${unit}">${unit}</option>`
+        ).join("")}
+      </select>
+    </div>
+
+    <button class="remove" type="button"
+      onclick="this.parentElement.remove();calculateInventory()">
+      ×
+    </button>
+  `;
+
+  container.appendChild(row);
+
+  row.querySelectorAll("input,select").forEach(element => {
+    element.addEventListener("input", calculateInventory);
+    element.addEventListener("change", calculateInventory);
+  });
+
+  calculateInventory();
+}
+
+// جمع کردن موجودی بر اساس واحد
+function calculateInventory() {
+
+  const rows = document.querySelectorAll(".item-row");
+  const totals = {};
+
+  rows.forEach(row => {
+
+    const name = row.querySelector(".item-title").value.trim();
+    const count = Number(row.querySelector(".item-count").value);
+    const value = Number(row.querySelector(".item-value").value);
+    const unit = row.querySelector(".item-unit").value;
+
+    if (!Number.isFinite(count) || !Number.isFinite(value) ||
+        count < 0 || value < 0) return;
+
+    const total = count * value;
+
+    if (!totals[unit]) totals[unit] = 0;
+
+    totals[unit] += total;
+  });
+
+  const result = document.getElementById("inventoryResults");
+
+  result.innerHTML = "";
+
+  const keys = Object.keys(totals);
+
+  if (keys.length === 0) {
+    result.innerHTML =
+      '<div class="message">هنوز آیتمی وارد نشده است.</div>';
+    return;
+  }
+
+  keys.forEach(unit => {
+
+    const box = document.createElement("div");
+    box.className = "resource";
+
+    const title = document.createElement("small");
+    title.textContent = "مجموع " + unit;
+
+    const value = document.createElement("strong");
+    value.textContent = formatNumber(totals[unit]);
+
+    box.append(title, value);
+    result.appendChild(box);
+  });
+}
+
+// شروع برنامه
+calculate();
+addItem();
+
+</script>
+</body>
+</html>
