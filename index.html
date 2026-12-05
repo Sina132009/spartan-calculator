@@ -12,13 +12,11 @@
 :root {
   --bg:#0b1019;
   --panel:#141d2b;
-  --panel2:#1b2738;
   --gold:#e9b95b;
   --text:#f3f5fa;
   --muted:#929fb2;
   --border:#29374b;
   --green:#43c994;
-  --red:#ed7777;
 }
 
 *{box-sizing:border-box}
@@ -162,9 +160,38 @@ input::placeholder{direction:rtl;text-align:right}
 }
 
 .inventory-total small{display:block;color:var(--muted)}
+
 .inventory-total strong{
-  display:block;color:var(--gold);font-size:18px;
-  direction:ltr;margin-top:7px;overflow-wrap:anywhere;
+  display:block;
+  color:var(--gold);
+  font-size:17px;
+  direction:rtl;
+  unicode-bidi:isolate;
+  margin-top:10px;
+  line-height:2.2;
+  overflow-wrap:anywhere;
+}
+
+.speed-result{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  direction:rtl;
+}
+
+.speed-part{
+  display:inline-flex;
+  gap:4px;
+  align-items:center;
+  white-space:nowrap;
+}
+
+.speed-number{
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-weight:800;
 }
 
 .limit-card{
@@ -208,8 +235,6 @@ footer{text-align:center;color:#657286;font-size:11px;padding:18px}
     📦 موجودی آیتم‌ها
   </button>
 </div>
-
-<!-- صفحه ساخت نیرو -->
 
 <section id="troops">
 
@@ -294,8 +319,6 @@ footer{text-align:center;color:#657286;font-size:11px;padding:18px}
     </div>
   </div>
 
-  <!-- محاسبه نیرو بر اساس موجودی منابع -->
-
   <div class="card">
     <h2 class="section-title"><span>05</span> چند نیرو می‌توانم بسازم؟</h2>
 
@@ -365,8 +388,6 @@ footer{text-align:center;color:#657286;font-size:11px;padding:18px}
 
 </section>
 
-<!-- صفحه موجودی آیتم‌ها -->
-
 <section id="inventory" class="hidden">
 
   <div class="card">
@@ -396,12 +417,9 @@ footer{text-align:center;color:#657286;font-size:11px;padding:18px}
 
 </main>
 
-<footer>SPARTAN CALCULATOR · Version 2.0</footer>
+<footer>SPARTAN CALCULATOR · Version 2.1</footer>
 
 <script>
-
-// اطلاعات هزینه ساخت هر واحد نیرو
-// مقادیر: چوب، آهن، طلا
 
 const troopData = {
   cavalry:{
@@ -486,8 +504,6 @@ function getNumber(id){
   return Number.isFinite(number) && number>=0 ? number : null;
 }
 
-// جدا کردن اعداد سه رقم سه رقم
-
 function setupNumberInputs(){
   document.querySelectorAll(".number-input").forEach(input=>{
     input.addEventListener("input",function(){
@@ -532,8 +548,6 @@ function getUnitCost(){
   };
 }
 
-// محاسبه هزینه تعداد مشخص نیرو
-
 function calculateTroops(){
 
   const result=document.getElementById("troopResult");
@@ -570,8 +584,6 @@ function calculateTroops(){
 
   result.classList.remove("hidden");
 }
-
-// محاسبه تعداد نیرو با توجه به منابع موجود
 
 function calculateCapacity(){
 
@@ -640,8 +652,6 @@ function calculateCapacity(){
 
   result.classList.remove("hidden");
 }
-
-// ساخت ردیف آیتم‌ها
 
 function addItem(){
 
@@ -720,8 +730,6 @@ function addItem(){
   updatePackages();
 }
 
-// محاسبه مجموع آیتم‌ها
-
 function calculateInventory(){
 
   const totals={
@@ -764,11 +772,34 @@ function calculateInventory(){
     const value=document.createElement("strong");
 
     if(type==="speed"){
-      const days=Math.floor(totals.speed/24);
-      const hours=totals.speed%24;
 
-      value.textContent=
-        days+" روز و "+formatNumber(hours)+" ساعت";
+      const totalHours=totals.speed;
+
+      const years=Math.floor(totalHours/8760);
+      const remainingHours=totalHours%8760;
+
+      const days=Math.floor(remainingHours/24);
+      const hours=remainingHours%24;
+
+      value.className="speed-result";
+
+      value.innerHTML=`
+        <span class="speed-part">
+          <bdi class="speed-number">${formatNumber(years)}</bdi>
+          <span>سال</span>
+        </span>
+        <span>و</span>
+        <span class="speed-part">
+          <bdi class="speed-number">${formatNumber(days)}</bdi>
+          <span>روز</span>
+        </span>
+        <span>و</span>
+        <span class="speed-part">
+          <bdi class="speed-number">${formatNumber(hours)}</bdi>
+          <span>ساعت</span>
+        </span>
+      `;
+
     }else{
       value.textContent=formatNumber(totals[type]);
     }
@@ -781,8 +812,6 @@ function calculateInventory(){
     result.innerHTML='<div class="message">هنوز آیتمی اضافه نشده است.</div>';
   }
 }
-
-// شروع برنامه
 
 setupNumberInputs();
 calculateTroops();
