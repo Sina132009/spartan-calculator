@@ -1,138 +1,363 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spartan Calculator</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 :root{
---bg:#0b1019;--panel:#141d2b;--gold:#e9b95b;
---text:#f3f5fa;--muted:#929fb2;--border:#29374b;
+--bg:#0b1019;
+--panel:#141d2b;
+--gold:#e9b95b;
+--text:#f3f5fa;
+--muted:#929fb2;
+--border:#29374b;
 --green:#43c994;
 }
+
 *{box-sizing:border-box}
+
 body{
-margin:0;background:radial-gradient(ellipse at 50% -15%,#26354c 0%,transparent 55%),var(--bg);
-color:var(--text);font-family:Vazirmatn,sans-serif;min-height:100vh
+margin:0;
+background:radial-gradient(ellipse at 50% -15%,#26354c 0%,transparent 55%),var(--bg);
+color:var(--text);
+font-family:Vazirmatn,sans-serif;
+min-height:100vh
 }
+
 header{text-align:center;padding:35px 15px 24px}
+
 .logo{
-width:62px;height:62px;margin:auto auto 12px;border:1px solid #82652f;
-border-radius:18px;display:grid;place-items:center;color:var(--gold);
-font-size:30px;background:linear-gradient(145deg,#29364a,#121925)
+width:62px;
+height:62px;
+margin:auto auto 12px;
+border:1px solid #82652f;
+border-radius:18px;
+display:grid;
+place-items:center;
+color:var(--gold);
+font-size:30px;
+background:linear-gradient(145deg,#29364a,#121925)
 }
+
 h1{font-size:25px;margin:0;color:var(--gold)}
 header p{color:var(--muted);font-size:13px;margin-top:7px}
-.container{width:min(920px,94%);margin:auto;padding-bottom:45px}
-.tabs{display:flex;gap:10px;margin:12px 0 20px}
-.tab{
-flex:1;padding:14px 8px;border:1px solid var(--border);
-background:var(--panel);color:var(--muted);border-radius:12px;
-font-family:inherit;font-size:14px;font-weight:700;cursor:pointer
+
+.container{
+width:min(920px,94%);
+margin:auto;
+padding-bottom:45px
 }
-.tab.active{color:var(--gold);border-color:var(--gold);background:#342b1b}
+
+.tabs{display:flex;gap:10px;margin:12px 0 20px}
+
+.tab{
+flex:1;
+padding:14px 8px;
+border:1px solid var(--border);
+background:var(--panel);
+color:var(--muted);
+border-radius:12px;
+font-family:inherit;
+font-size:14px;
+font-weight:700;
+cursor:pointer
+}
+
+.tab.active{
+color:var(--gold);
+border-color:var(--gold);
+background:#342b1b
+}
+
 .card{
 background:linear-gradient(145deg,#192536,#111a27);
-border:1px solid var(--border);border-radius:17px;padding:21px;margin-bottom:16px
+border:1px solid var(--border);
+border-radius:17px;
+padding:21px;
+margin-bottom:16px
 }
-.section-title{font-size:16px;font-weight:700;margin:0 0 17px}
+
+.section-title{
+font-size:16px;
+font-weight:700;
+margin:0 0 17px
+}
+
 .section-title span{color:var(--gold);margin-left:8px}
-label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
-select,input{
-width:100%;background:#0e1724;border:1px solid var(--border);
-border-radius:10px;padding:12px;color:var(--text);
-font-family:inherit;font-size:14px;outline:none
+
+label{
+display:block;
+color:var(--muted);
+font-size:12px;
+margin-bottom:8px
 }
+
+select,input{
+width:100%;
+background:#0e1724;
+border:1px solid var(--border);
+border-radius:10px;
+padding:12px;
+color:var(--text);
+font-family:inherit;
+font-size:14px;
+outline:none
+}
+
 select:focus,input:focus{border-color:var(--gold)}
+
 input{text-align:right;direction:ltr}
 input::placeholder{direction:rtl;text-align:right}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.fields{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px
+}
+
+.modes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
 .mode{
-padding:15px 8px;border:1px solid var(--border);background:#101a28;
-color:var(--muted);border-radius:12px;font-family:inherit;cursor:pointer
+padding:15px 8px;
+border:1px solid var(--border);
+background:#101a28;
+color:var(--muted);
+border-radius:12px;
+font-family:inherit;
+cursor:pointer
 }
-.mode.active{border-color:var(--green);color:var(--green);background:#17332e}
-.mode strong{display:block;font-size:14px;margin-bottom:5px}
+
+.mode.active{
+border-color:var(--green);
+color:var(--green);
+background:#17332e
+}
+
+.mode strong{
+display:block;
+font-size:14px;
+margin-bottom:5px
+}
+
 .mode small{font-size:11px}
-.notice{font-size:12px;color:var(--muted);margin-top:12px;line-height:2}
-.result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.notice{
+font-size:12px;
+color:var(--muted);
+margin-top:12px;
+line-height:2
+}
+
+.result{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px
+}
+
 .resource{
-padding:16px 8px;background:#101a28;border:1px solid var(--border);
-border-radius:13px;text-align:center;min-width:0
+padding:16px 8px;
+background:#101a28;
+border:1px solid var(--border);
+border-radius:13px;
+text-align:center;
+min-width:0
 }
-.resource small{color:var(--muted);display:block;font-size:12px}
+
+.resource small{
+color:var(--muted);
+display:block;
+font-size:12px
+}
+
 .resource strong{
-display:block;font-size:18px;margin-top:8px;direction:ltr;
-color:var(--gold);overflow-wrap:anywhere
+display:block;
+font-size:18px;
+margin-top:8px;
+direction:ltr;
+color:var(--gold);
+overflow-wrap:anywhere
 }
+
 .hidden{display:none!important}
+
 .message{
-background:#30251a;color:var(--gold);border:1px solid #72572b;
-padding:14px;border-radius:12px;font-size:13px;line-height:2
+background:#30251a;
+color:var(--gold);
+border:1px solid #72572b;
+padding:14px;
+border-radius:12px;
+font-size:13px;
+line-height:2
 }
+
 .secondary{
-background:#263448;border:1px solid var(--border);color:var(--text);
-padding:12px;border-radius:10px;font-family:inherit;cursor:pointer
+background:#263448;
+border:1px solid var(--border);
+color:var(--text);
+padding:12px;
+border-radius:10px;
+font-family:inherit;
+cursor:pointer
 }
+
 .total-box{
-text-align:center;background:#282519;border:1px solid #66532b;
-border-radius:12px;padding:13px;margin-bottom:15px
+text-align:center;
+background:#282519;
+border:1px solid #66532b;
+border-radius:12px;
+padding:13px;
+margin-bottom:15px
 }
+
 .total-box small{color:var(--muted)}
-.total-box strong{display:block;color:var(--gold);font-size:24px;margin-top:4px}
+
+.total-box strong{
+display:block;
+color:var(--gold);
+font-size:24px;
+margin-top:4px
+}
+
 .inventory-row{
-background:#101a28;border:1px solid var(--border);
-border-radius:13px;padding:13px;margin-bottom:12px
+background:#101a28;
+border:1px solid var(--border);
+border-radius:13px;
+padding:13px;
+margin-bottom:12px
 }
+
 .row-fields{
-display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:end
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:9px;
+align-items:end
 }
+
 .remove{
-width:100%;margin-top:10px;background:#45232a;border:0;
-color:#ff9292;border-radius:9px;height:38px;cursor:pointer;font-family:inherit
+width:100%;
+margin-top:10px;
+background:#45232a;
+border:0;
+color:#ff9292;
+border-radius:9px;
+height:38px;
+cursor:pointer;
+font-family:inherit
 }
+
 .inventory-results{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin-top:15px
 }
+
 .inventory-total{
-background:#101a28;border:1px solid var(--border);
-border-radius:13px;padding:15px;text-align:center;min-width:0
+background:#101a28;
+border:1px solid var(--border);
+border-radius:13px;
+padding:15px;
+text-align:center;
+min-width:0
 }
-.inventory-total small{display:block;color:var(--muted)}
+
+.inventory-total small{
+display:block;
+color:var(--muted)
+}
+
 .inventory-total strong{
-display:block;color:var(--gold);font-size:17px;direction:rtl;
-margin-top:10px;line-height:2.2;overflow-wrap:anywhere
+display:block;
+color:var(--gold);
+font-size:17px;
+direction:rtl;
+margin-top:10px;
+line-height:2.2;
+overflow-wrap:anywhere
 }
-.speed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+
+.speed-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:9px;
+margin-top:12px
+}
+
 .speed-box{
-background:#101a28;border:1px solid var(--border);
-border-radius:13px;padding:15px 5px;text-align:center;min-width:0
+background:#101a28;
+border:1px solid var(--border);
+border-radius:13px;
+padding:15px 5px;
+text-align:center;
+min-width:0
 }
-.speed-box small{display:block;color:var(--muted);font-size:12px}
+
+.speed-box small{
+display:block;
+color:var(--muted);
+font-size:12px
+}
+
 .speed-box strong{
-display:block;color:var(--gold);font-size:17px;margin-top:9px;
-direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere
+display:block;
+color:var(--gold);
+font-size:17px;
+margin-top:9px;
+direction:ltr;
+unicode-bidi:isolate;
+overflow-wrap:anywhere
 }
-.speed-box .unit{font-size:11px;color:var(--muted);margin-top:4px}
+
+.speed-box .unit{
+font-size:11px;
+color:var(--muted);
+margin-top:4px
+}
+
 .limit-card{
-border:1px solid var(--green);background:#142c29;
-border-radius:13px;padding:17px;margin-top:15px;text-align:center
+border:1px solid var(--green);
+background:#142c29;
+border-radius:13px;
+padding:17px;
+margin-top:15px;
+text-align:center
 }
-.limit-card strong{display:block;color:var(--green);font-size:25px;margin-top:5px}
-footer{text-align:center;color:#657286;font-size:11px;padding:18px}
+
+.limit-card strong{
+display:block;
+color:var(--green);
+font-size:25px;
+margin-top:5px
+}
+
+footer{
+text-align:center;
+color:#657286;
+font-size:11px;
+padding:18px
+}
+
 @media(max-width:600px){
-header{padding-top:25px}h1{font-size:21px}.card{padding:15px}
+header{padding-top:25px}
+h1{font-size:21px}
+.card{padding:15px}
 .resource strong,.inventory-total strong{font-size:15px}
 .row-fields{grid-template-columns:1fr 1fr}
 .row-fields .type-field{grid-column:span 2}
-.speed-box{padding:12px 3px}.speed-box strong{font-size:14px}
+.speed-box{padding:12px 3px}
+.speed-box strong{font-size:14px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -174,106 +399,222 @@ header{padding-top:25px}h1{font-size:21px}.card{padding:15px}
 
 <div class="card">
 <h2 class="section-title"><span>03</span> روش ساخت</h2>
+
 <div class="modes">
 <button class="mode active" id="normal" onclick="setMode('normal')">
-<strong>حالت عادی</strong><small>بدون تخفیف</small>
+<strong>حالت عادی</strong>
+<small>بدون تخفیف</small>
 </button>
+
 <button class="mode" id="alliance" onclick="setMode('alliance')">
-<strong>اتحاد سرور</strong><small>۵٪ تخفیف</small>
+<strong>اتحاد سرور</strong>
+<small>۵٪ تخفیف</small>
 </button>
 </div>
+
 <p class="notice">تخفیف ۵ درصدی روی هزینه منابع ساخت اعمال می‌شود.</p>
 </div>
 
+<!-- محاسبه تسریع مبنا -->
 <div class="card">
-<h2 class="section-title"><span>04</span> محاسبه هزینه ساخت</h2>
+<h2 class="section-title"><span>04</span> محاسبه تسریع مبنا</h2>
 
-<label>تعداد نیرو موردنظر</label>
-<input id="quantity" class="number-input" type="text" inputmode="numeric"
-placeholder="تعداد نیرو" value="1,000" oninput="calculateTroops()">
-
-<div style="margin-top:16px">
-<label>تسریع موردنیاز برای کل این تعداد نیرو (ساعت)</label>
-<input id="requiredSpeed" class="number-input" type="text" inputmode="numeric"
-placeholder="مثلاً 500 ساعت" oninput="calculateTroops();calculateCapacity()">
+<div class="fields">
+<div>
+<label>تعداد نیروی مبنا</label>
+<input id="baseQuantity" class="number-input" type="text"
+inputmode="numeric" placeholder="مثلاً 10,000,000"
+oninput="calculateTroopsAndCapacity()">
 </div>
 
-<p class="notice">اگر زمان ساخت را نمی‌دانید، این قسمت را خالی بگذارید. می‌توانید بعداً مقدار تسریع را وارد کنید.</p>
+<div>
+<label>تسریع موردنیاز برای این تعداد (ساعت)</label>
+<input id="baseSpeed" class="number-input" type="text"
+inputmode="numeric" placeholder="مثلاً 500"
+oninput="calculateTroopsAndCapacity()">
+</div>
+</div>
+
+<div id="speedRateResult" class="message hidden" style="margin-top:15px"></div>
+
+<p class="notice">
+تعداد نیرو و تسریع این بخش فقط برای محاسبه نرخ تسریع هستند.
+برنامه از این نرخ برای محاسبه تسریع تعداد نهایی نیرو استفاده می‌کند.
+</p>
+</div>
+
+<!-- محاسبه تعداد نهایی نیرو -->
+<div class="card">
+<h2 class="section-title"><span>05</span> محاسبه هزینه ساخت</h2>
+
+<label>تعداد نهایی نیرو که می‌خواهی بسازی</label>
+<input id="targetQuantity" class="number-input" type="text"
+inputmode="numeric" placeholder="مثلاً 100,000,000"
+value="1,000" oninput="calculateTroopsAndCapacity()">
 
 <div id="troopResult" class="hidden" style="margin-top:20px">
+
 <div class="total-box">
-<small>تعداد نیرو</small>
+<small>تعداد نهایی نیرو</small>
 <strong id="totalTroops">0</strong>
 </div>
 
 <div class="result">
-<div class="resource"><small>🪵 چوب</small><strong id="wood">0</strong></div>
-<div class="resource"><small>⛓️ آهن</small><strong id="iron">0</strong></div>
-<div class="resource"><small>🪙 طلا</small><strong id="gold">0</strong></div>
-<div class="resource"><small>🌾 گندم</small><strong id="wheat">0</strong></div>
+<div class="resource">
+<small>🪵 چوب</small>
+<strong id="wood">0</strong>
+</div>
+
+<div class="resource">
+<small>⛓️ آهن</small>
+<strong id="iron">0</strong>
+</div>
+
+<div class="resource">
+<small>🪙 طلا</small>
+<strong id="gold">0</strong>
+</div>
+
+<div class="resource">
+<small>🌾 گندم</small>
+<strong id="wheat">0</strong>
+</div>
+
 <div class="resource" style="grid-column:1/-1">
-<small>⏱️ تسریع موردنیاز (ساعت)</small>
-<strong id="speedCost">وارد نشده</strong>
+<small>⏱️ تسریع کل موردنیاز (ساعت)</small>
+<strong id="speedCost">ابتدا تسریع مبنا را وارد کنید</strong>
 </div>
 </div>
+
 <p class="notice" id="modeDescription"></p>
 </div>
 
 <div id="missing" class="message hidden" style="margin-top:15px">
 اطلاعات هزینه ساخت این مدل هنوز اضافه نشده است.
 </div>
+
 <div id="invalid" class="message hidden" style="margin-top:15px">
-تعداد نیرو باید عددی بزرگ‌تر از صفر باشد.
+تعداد نیروی نهایی باید عددی بزرگ‌تر از صفر باشد.
 </div>
 </div>
 
+<!-- محاسبه ظرفیت ساخت -->
 <div class="card">
-<h2 class="section-title"><span>05</span> چند نیرو می‌توانم بسازم؟</h2>
+<h2 class="section-title"><span>06</span> چند نیرو می‌توانم بسازم؟</h2>
+
 <p class="notice">
 موجودی منابع و تسریع خود را وارد کنید. هر قسمت اختیاری است؛ فقط منابعی که وارد کنید در محدودیت ساخت لحاظ می‌شوند.
 </p>
 
 <div class="fields">
-<div><label>🪵 موجودی چوب</label><input id="availableWood" class="number-input" type="text" inputmode="numeric" placeholder="مقدار چوب" oninput="calculateCapacity()"></div>
-<div><label>⛓️ موجودی آهن</label><input id="availableIron" class="number-input" type="text" inputmode="numeric" placeholder="مقدار آهن" oninput="calculateCapacity()"></div>
-<div><label>🪙 موجودی طلا</label><input id="availableGold" class="number-input" type="text" inputmode="numeric" placeholder="مقدار طلا" oninput="calculateCapacity()"></div>
-<div><label>🌾 موجودی گندم</label><input id="availableWheat" class="number-input" type="text" inputmode="numeric" placeholder="مقدار گندم" oninput="calculateCapacity()"></div>
+
+<div>
+<label>🪵 موجودی چوب</label>
+<input id="availableWood" class="number-input" type="text"
+inputmode="numeric" placeholder="مقدار چوب"
+oninput="calculateCapacity()">
+</div>
+
+<div>
+<label>⛓️ موجودی آهن</label>
+<input id="availableIron" class="number-input" type="text"
+inputmode="numeric" placeholder="مقدار آهن"
+oninput="calculateCapacity()">
+</div>
+
+<div>
+<label>🪙 موجودی طلا</label>
+<input id="availableGold" class="number-input" type="text"
+inputmode="numeric" placeholder="مقدار طلا"
+oninput="calculateCapacity()">
+</div>
+
+<div>
+<label>🌾 موجودی گندم</label>
+<input id="availableWheat" class="number-input" type="text"
+inputmode="numeric" placeholder="مقدار گندم"
+oninput="calculateCapacity()">
+</div>
+
 <div style="grid-column:1/-1">
 <label>⏱️ موجودی تسریع (ساعت)</label>
-<input id="availableSpeed" class="number-input" type="text" inputmode="numeric" placeholder="مقدار تسریع به ساعت" oninput="calculateCapacity()">
+<input id="availableSpeed" class="number-input" type="text"
+inputmode="numeric" placeholder="مقدار تسریع به ساعت"
+oninput="calculateCapacity()">
 </div>
+
 </div>
 
 <div id="capacityResult" class="hidden">
+
 <div class="limit-card">
 <small>حداکثر تعداد نیروی قابل ساخت</small>
 <strong id="maxTroops">0</strong>
 <small id="limitingResource"></small>
 </div>
 
-<h3 style="font-size:14px;margin-top:20px">منابع و تسریع موردنیاز برای این تعداد نیرو</h3>
+<h3 style="font-size:14px;margin-top:20px">
+منابع و تسریع موردنیاز برای این تعداد نیرو
+</h3>
 
 <div class="result">
-<div class="resource"><small>🪵 چوب</small><strong id="usedWood">0</strong></div>
-<div class="resource"><small>⛓️ آهن</small><strong id="usedIron">0</strong></div>
-<div class="resource"><small>🪙 طلا</small><strong id="usedGold">0</strong></div>
-<div class="resource"><small>🌾 گندم</small><strong id="usedWheat">0</strong></div>
+
+<div class="resource">
+<small>🪵 چوب</small>
+<strong id="usedWood">0</strong>
+</div>
+
+<div class="resource">
+<small>⛓️ آهن</small>
+<strong id="usedIron">0</strong>
+</div>
+
+<div class="resource">
+<small>🪙 طلا</small>
+<strong id="usedGold">0</strong>
+</div>
+
+<div class="resource">
+<small>🌾 گندم</small>
+<strong id="usedWheat">0</strong>
+</div>
+
 <div class="resource" style="grid-column:1/-1">
 <small>⏱️ تسریع موردنیاز (ساعت)</small>
 <strong id="usedSpeed">نامشخص</strong>
 </div>
+
 </div>
 
 <h3 style="font-size:14px;margin-top:20px">موجودی باقی‌مانده</h3>
+
 <div class="result">
-<div class="resource"><small>🪵 چوب</small><strong id="remainWood">-</strong></div>
-<div class="resource"><small>⛓️ آهن</small><strong id="remainIron">-</strong></div>
-<div class="resource"><small>🪙 طلا</small><strong id="remainGold">-</strong></div>
-<div class="resource"><small>🌾 گندم</small><strong id="remainWheat">-</strong></div>
+
+<div class="resource">
+<small>🪵 چوب</small>
+<strong id="remainWood">-</strong>
+</div>
+
+<div class="resource">
+<small>⛓️ آهن</small>
+<strong id="remainIron">-</strong>
+</div>
+
+<div class="resource">
+<small>🪙 طلا</small>
+<strong id="remainGold">-</strong>
+</div>
+
+<div class="resource">
+<small>🌾 گندم</small>
+<strong id="remainWheat">-</strong>
+</div>
+
 <div class="resource" style="grid-column:1/-1">
 <small>⏱️ تسریع باقی‌مانده (ساعت)</small>
 <strong id="remainSpeed">-</strong>
 </div>
+
 </div>
 
 <p class="notice" id="capacityNote"></p>
@@ -282,80 +623,126 @@ placeholder="مثلاً 500 ساعت" oninput="calculateTroops();calculateCapaci
 <div id="capacityEmpty" class="message" style="margin-top:15px">
 حداقل موجودی یک منبع مصرفی را وارد کنید.
 </div>
+
 <div id="capacityMissing" class="message hidden" style="margin-top:15px">
 هزینه ساخت این مدل هنوز مشخص نشده است.
 </div>
+
 <div id="speedUnknown" class="message hidden" style="margin-top:12px">
 برای محاسبه ظرفیت بر اساس تسریع، ابتدا مقدار تسریع موردنیاز برای تعداد نیرو در قسمت بالاتر را وارد کنید.
 </div>
+
 </div>
 </section>
 
+<!-- موجودی آیتم‌ها -->
 <section id="inventory" class="hidden">
+
 <div class="card">
 <h2 class="section-title"><span>01</span> انتخاب آیتم‌ها</h2>
-<p class="notice">نوع منبع و اندازه بسته را انتخاب کنید و تعداد بسته‌هایی که دارید وارد کنید.</p>
+
+<p class="notice">
+نوع منبع و اندازه بسته را انتخاب کنید و تعداد بسته‌هایی که دارید وارد کنید.
+</p>
+
 <div id="items"></div>
-<button class="secondary" style="width:100%" onclick="addItem()">＋ افزودن آیتم جدید</button>
+
+<button class="secondary" style="width:100%" onclick="addItem()">
+＋ افزودن آیتم جدید
+</button>
 </div>
 
 <div class="card">
 <h2 class="section-title"><span>02</span> مجموع موجودی شما</h2>
+
 <div class="inventory-results" id="inventoryResults">
 <div class="message">هنوز آیتمی اضافه نشده است.</div>
 </div>
 </div>
+
 </section>
 
 </main>
-<footer>SPARTAN CALCULATOR · Version 3.0</footer>
+
+<footer>SPARTAN CALCULATOR · Version 4.0</footer>
 
 <script>
+
 const troopData={
+
 cavalry:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
 T3:{wood:120,iron:80,gold:8,wheat:0},
 T4:{wood:800,iron:600,gold:400,wheat:0}
 },
+
 archer:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
 T3:{wood:0,iron:198,gold:8,wheat:0},
 T4:{wood:0,iron:1300,gold:400,wheat:0}
 },
+
 infantry:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
 T3:{wood:198,iron:0,gold:8,wheat:0},
 T4:{wood:1300,iron:0,gold:400,wheat:0}
 }
+
 };
 
 let mode="normal";
 
 const itemOptions={
+
 wood:[
-["50 هزار",50000],["150 هزار",150000],["500 هزار",500000],
-["1.5 میلیون",1500000],["5 میلیون",5000000]
+["50 هزار",50000],
+["150 هزار",150000],
+["500 هزار",500000],
+["1.5 میلیون",1500000],
+["5 میلیون",5000000]
 ],
+
 iron:[
-["50 هزار",50000],["150 هزار",150000],["500 هزار",500000],
-["1.5 میلیون",1500000],["5 میلیون",5000000]
+["50 هزار",50000],
+["150 هزار",150000],
+["500 هزار",500000],
+["1.5 میلیون",1500000],
+["5 میلیون",5000000]
 ],
+
 gold:[
-["15 هزار",15000],["50 هزار",50000],["200 هزار",200000],
-["600 هزار",600000],["2 میلیون",2000000]
+["15 هزار",15000],
+["50 هزار",50000],
+["200 هزار",200000],
+["600 هزار",600000],
+["2 میلیون",2000000]
 ],
+
 wheat:[
-["150 هزار",150000],["500 هزار",500000],["2 میلیون",2000000],
-["6 میلیون",6000000],["20 میلیون",20000000]
+["150 هزار",150000],
+["500 هزار",500000],
+["2 میلیون",2000000],
+["6 میلیون",6000000],
+["20 میلیون",20000000]
 ],
+
 speed:[
-["1 ساعت",1],["3 ساعت",3],["8 ساعت",8],
-["15 ساعت",15],["24 ساعت",24],["3 روز",72]
+["1 ساعت",1],
+["3 ساعت",3],
+["8 ساعت",8],
+["15 ساعت",15],
+["24 ساعت",24],
+["3 روز",72]
 ]
+
 };
 
 const itemNames={
-wood:"چوب",iron:"آهن",gold:"طلا",wheat:"گندم",speed:"تسریع"
+wood:"چوب",
+iron:"آهن",
+gold:"طلا",
+wheat:"گندم",
+speed:"تسریع"
 };
 
 const nf=new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
@@ -363,217 +750,382 @@ const fmt=n=>nf.format(n);
 
 function getNumber(id){
 const v=document.getElementById(id).value.replace(/,/g,"").trim();
+
 if(v==="")return null;
+
 const n=Number(v);
+
 return Number.isFinite(n)&&n>=0?n:null;
 }
 
 function setupNumberInputs(){
+
 document.querySelectorAll(".number-input").forEach(input=>{
+
 input.addEventListener("input",function(){
+
 const raw=this.value.replace(/,/g,"").replace(/[^\d]/g,"");
+
 this.value=raw?fmt(Number(raw)):"";
+
 });
+
 });
+
 }
 
 function showPage(page,button){
+
 document.getElementById("troops").classList.toggle("hidden",page!=="troops");
+
 document.getElementById("inventory").classList.toggle("hidden",page!=="inventory");
+
 document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+
 button.classList.add("active");
+
 }
 
 function setMode(value){
+
 mode=value;
+
 document.getElementById("normal").classList.toggle("active",value==="normal");
+
 document.getElementById("alliance").classList.toggle("active",value==="alliance");
+
 refresh();
+
 }
 
 function getUnitCost(){
+
 const type=document.getElementById("troopType").value;
+
 const tier=document.getElementById("tier").value;
+
 const unit=troopData[type]?.[tier];
+
 if(!unit)return null;
 
 const discount=mode==="alliance"?0.95:1;
+
 return{
 wood:unit.wood*discount,
 iron:unit.iron*discount,
 gold:unit.gold*discount,
 wheat:unit.wheat*discount
 };
+
 }
+
+/* محاسبه نرخ تسریع هر نیرو از روی اطلاعات مبنا */
 
 function getSpeedPerUnit(){
-const quantity=getNumber("quantity");
-const totalSpeed=getNumber("requiredSpeed");
 
-if(quantity===null||quantity<=0||totalSpeed===null)return null;
-return totalSpeed/quantity;
+const baseQuantity=getNumber("baseQuantity");
+
+const baseSpeed=getNumber("baseSpeed");
+
+if(baseQuantity===null||baseQuantity<=0||baseSpeed===null)return null;
+
+return baseSpeed/baseQuantity;
+
 }
 
+/* محاسبه منابع و تسریع تعداد نهایی نیرو */
+
 function calculateTroops(){
+
 const result=document.getElementById("troopResult");
+
 const missing=document.getElementById("missing");
+
 const invalid=document.getElementById("invalid");
 
+const rateResult=document.getElementById("speedRateResult");
+
 result.classList.add("hidden");
+
 missing.classList.add("hidden");
+
 invalid.classList.add("hidden");
 
-const quantity=getNumber("quantity");
+const quantity=getNumber("targetQuantity");
+
 if(quantity===null||quantity<=0){
+
 invalid.classList.remove("hidden");
+
+rateResult.classList.add("hidden");
+
 return;
+
 }
 
 const unit=getUnitCost();
+
 if(!unit){
+
 missing.classList.remove("hidden");
+
+rateResult.classList.add("hidden");
+
 return;
+
 }
 
 document.getElementById("totalTroops").textContent=fmt(quantity);
+
 document.getElementById("wood").textContent=fmt(quantity*unit.wood);
+
 document.getElementById("iron").textContent=fmt(quantity*unit.iron);
+
 document.getElementById("gold").textContent=fmt(quantity*unit.gold);
+
 document.getElementById("wheat").textContent=fmt(quantity*unit.wheat);
 
-const speed=getNumber("requiredSpeed");
+const speedPerUnit=getSpeedPerUnit();
+
+const totalSpeed=speedPerUnit===null?null:quantity*speedPerUnit;
+
 document.getElementById("speedCost").textContent=
-speed===null?"وارد نشده":fmt(speed)+" ساعت";
+totalSpeed===null
+?"ابتدا تسریع مبنا را وارد کنید"
+:fmt(totalSpeed)+" ساعت";
+
+if(speedPerUnit!==null){
+
+const perMillion=speedPerUnit*1000000;
+
+rateResult.textContent=
+"نرخ محاسبه‌شده: "+fmt(perMillion)+" ساعت تسریع برای هر ۱ میلیون نیرو";
+
+rateResult.classList.remove("hidden");
+
+}else{
+
+rateResult.classList.add("hidden");
+
+}
 
 document.getElementById("modeDescription").textContent=
+
 mode==="alliance"
+
 ?"تخفیف ۵ درصدی اتحاد روی منابع ساخت اعمال شده است."
+
 :"محاسبه بر اساس هزینه عادی ساخت انجام شده است.";
 
 result.classList.remove("hidden");
+
 }
 
+/* محاسبه حداکثر ظرفیت ساخت با توجه به موجودی */
+
 function calculateCapacity(){
+
 const result=document.getElementById("capacityResult");
+
 const empty=document.getElementById("capacityEmpty");
+
 const missing=document.getElementById("capacityMissing");
+
 const speedUnknown=document.getElementById("speedUnknown");
 
 result.classList.add("hidden");
+
 empty.classList.add("hidden");
+
 missing.classList.add("hidden");
+
 speedUnknown.classList.add("hidden");
 
 const unit=getUnitCost();
+
 if(!unit){
+
 missing.classList.remove("hidden");
+
 return;
+
 }
 
 const speedPerUnit=getSpeedPerUnit();
 
 const resources=[
+
 {id:"availableWood",name:"چوب",cost:unit.wood},
+
 {id:"availableIron",name:"آهن",cost:unit.iron},
+
 {id:"availableGold",name:"طلا",cost:unit.gold},
+
 {id:"availableWheat",name:"گندم",cost:unit.wheat}
+
 ];
 
 const limits=[];
 
 resources.forEach(r=>{
+
 const value=getNumber(r.id);
+
 if(value!==null&&r.cost>0){
-limits.push({name:r.name,amount:Math.floor(value/r.cost)});
+
+limits.push({
+name:r.name,
+amount:Math.floor(value/r.cost)
+});
+
 }
+
 });
 
 const availableSpeed=getNumber("availableSpeed");
 
 if(availableSpeed!==null&&speedPerUnit!==null&&speedPerUnit>0){
+
 limits.push({
 name:"تسریع",
 amount:Math.floor(availableSpeed/speedPerUnit)
 });
+
 }
 
 if(limits.length===0){
+
 empty.classList.remove("hidden");
+
 return;
+
 }
 
 if(availableSpeed!==null&&speedPerUnit===null){
+
 speedUnknown.classList.remove("hidden");
+
 }
 
 const maximum=Math.min(...limits.map(x=>x.amount));
+
 const limiting=limits.filter(x=>x.amount===maximum);
 
 document.getElementById("maxTroops").textContent=fmt(maximum);
+
 document.getElementById("limitingResource").textContent=
 "منبع محدودکننده: "+limiting.map(x=>x.name).join(" و ");
 
 const used={
+
 wood:maximum*unit.wood,
+
 iron:maximum*unit.iron,
+
 gold:maximum*unit.gold,
+
 wheat:maximum*unit.wheat
+
 };
 
 document.getElementById("usedWood").textContent=fmt(used.wood);
+
 document.getElementById("usedIron").textContent=fmt(used.iron);
+
 document.getElementById("usedGold").textContent=fmt(used.gold);
+
 document.getElementById("usedWheat").textContent=fmt(used.wheat);
 
-document.getElementById("remainWood").textContent=remaining("availableWood",used.wood);
-document.getElementById("remainIron").textContent=remaining("availableIron",used.iron);
-document.getElementById("remainGold").textContent=remaining("availableGold",used.gold);
-document.getElementById("remainWheat").textContent=remaining("availableWheat",used.wheat);
+document.getElementById("remainWood").textContent=
+remaining("availableWood",used.wood);
+
+document.getElementById("remainIron").textContent=
+remaining("availableIron",used.iron);
+
+document.getElementById("remainGold").textContent=
+remaining("availableGold",used.gold);
+
+document.getElementById("remainWheat").textContent=
+remaining("availableWheat",used.wheat);
 
 if(speedPerUnit!==null){
+
 const requiredSpeed=maximum*speedPerUnit;
-document.getElementById("usedSpeed").textContent=fmt(requiredSpeed)+" ساعت";
+
+document.getElementById("usedSpeed").textContent=
+fmt(requiredSpeed)+" ساعت";
+
 document.getElementById("remainSpeed").textContent=
-availableSpeed===null?"موجودی وارد نشده":fmt(availableSpeed-requiredSpeed)+" ساعت";
+
+availableSpeed===null
+?"موجودی وارد نشده"
+:fmt(availableSpeed-requiredSpeed)+" ساعت";
+
 }else{
+
 document.getElementById("usedSpeed").textContent="اطلاعات وارد نشده";
+
 document.getElementById("remainSpeed").textContent="-";
+
 }
 
 const notes=resources.map(r=>{
+
 const available=getNumber(r.id);
+
 if(available===null)return null;
+
 if(r.cost===0)return r.name+": مصرف ندارد";
+
 return r.name+" باقی‌مانده: "+fmt(available-maximum*r.cost);
+
 }).filter(Boolean);
 
 document.getElementById("capacityNote").textContent=notes.join(" | ");
+
 result.classList.remove("hidden");
+
 }
 
 function remaining(id,used){
+
 const available=getNumber(id);
+
 return available===null?"وارد نشده":fmt(available-used);
+
 }
 
 function calculateTroopsAndCapacity(){
+
 calculateTroops();
+
 calculateCapacity();
+
 }
 
 function refresh(){
+
 calculateTroopsAndCapacity();
+
 }
 
+/* افزودن آیتم به بخش موجودی */
+
 function addItem(){
+
 const container=document.getElementById("items");
+
 const row=document.createElement("div");
+
 row.className="inventory-row";
 
 row.innerHTML=`
+
 <div class="row-fields">
+
 <div class="type-field">
 <label>نوع منبع</label>
+
 <select class="item-type">
 <option value="wood">🪵 چوب</option>
 <option value="iron">⛓️ آهن</option>
@@ -582,133 +1134,235 @@ row.innerHTML=`
 <option value="speed">⏱️ تسریع</option>
 </select>
 </div>
+
 <div>
 <label>نوع بسته</label>
 <select class="item-package"></select>
 </div>
+
 <div>
 <label>تعداد بسته</label>
-<input type="text" inputmode="numeric" class="item-count number-input" value="1">
+<input type="text" inputmode="numeric"
+class="item-count number-input" value="1">
 </div>
+
 </div>
+
 <button class="remove" type="button">حذف این ردیف ×</button>
+
 `;
 
 container.appendChild(row);
 
 const typeSelect=row.querySelector(".item-type");
+
 const packageSelect=row.querySelector(".item-package");
+
 const countInput=row.querySelector(".item-count");
 
 function updatePackages(){
+
 packageSelect.innerHTML="";
+
 itemOptions[typeSelect.value].forEach((item,index)=>{
+
 const option=document.createElement("option");
+
 option.value=index;
+
 option.textContent=item[0];
+
 packageSelect.appendChild(option);
+
 });
+
 calculateInventory();
+
 }
 
 typeSelect.addEventListener("change",updatePackages);
+
 packageSelect.addEventListener("change",calculateInventory);
+
 countInput.addEventListener("input",calculateInventory);
 
 countInput.addEventListener("input",function(){
+
 const raw=this.value.replace(/,/g,"").replace(/[^\d]/g,"");
+
 this.value=raw?fmt(Number(raw)):"";
+
 });
 
 row.querySelector(".remove").addEventListener("click",()=>{
+
 row.remove();
+
 calculateInventory();
+
 });
 
 updatePackages();
+
 }
 
 function addInventoryCard(title,value){
+
 const box=document.createElement("div");
+
 box.className="inventory-total";
+
 const heading=document.createElement("small");
+
 heading.textContent=title;
+
 const amount=document.createElement("strong");
+
 amount.textContent=value;
+
 box.append(heading,amount);
+
 document.getElementById("inventoryResults").appendChild(box);
+
 }
 
+/* محاسبه مجموع آیتم‌های موجودی */
+
 function calculateInventory(){
-const totals={wood:0,iron:0,gold:0,wheat:0,speed:0};
+
+const totals={
+wood:0,
+iron:0,
+gold:0,
+wheat:0,
+speed:0
+};
 
 document.querySelectorAll(".inventory-row").forEach(row=>{
+
 const type=row.querySelector(".item-type").value;
+
 const index=Number(row.querySelector(".item-package").value);
+
 const countText=row.querySelector(".item-count").value.replace(/,/g,"").trim();
+
 const count=countText===""?0:Number(countText);
+
 if(!Number.isFinite(count)||count<0)return;
+
 const pack=itemOptions[type][index];
+
 if(pack)totals[type]+=pack[1]*count;
+
 });
 
 const result=document.getElementById("inventoryResults");
+
 result.innerHTML="";
 
 ["wood","iron","gold","wheat"].forEach(type=>{
+
 if(totals[type]>0){
+
 addInventoryCard("مجموع "+itemNames[type],fmt(totals[type]));
+
 }
+
 });
 
 if(totals.speed>0){
+
 const group=document.createElement("div");
+
 group.style.gridColumn="1 / -1";
 
 const heading=document.createElement("div");
+
 heading.style.textAlign="center";
+
 heading.style.marginBottom="10px";
+
 heading.style.color="var(--muted)";
+
 heading.style.fontSize="13px";
+
 heading.textContent="مجموع تسریع شما";
 
 const grid=document.createElement("div");
+
 grid.className="speed-grid";
 
 const values=[
-{title:"⏱️ مجموع ساعت",value:fmt(totals.speed),unit:"ساعت"},
-{title:"📅 معادل روز",value:fmt(totals.speed/24),unit:"روز"},
-{title:"🗓️ معادل سال",value:fmt(totals.speed/8760),unit:"سال"}
+
+{
+title:"⏱️ مجموع ساعت",
+value:fmt(totals.speed),
+unit:"ساعت"
+},
+
+{
+title:"📅 معادل روز",
+value:fmt(totals.speed/24),
+unit:"روز"
+},
+
+{
+title:"🗓️ معادل سال",
+value:fmt(totals.speed/8760),
+unit:"سال"
+}
+
 ];
 
 values.forEach(item=>{
+
 const box=document.createElement("div");
+
 box.className="speed-box";
+
 const title=document.createElement("small");
+
 title.textContent=item.title;
+
 const value=document.createElement("strong");
+
 value.textContent=item.value;
+
 const unit=document.createElement("div");
+
 unit.className="unit";
+
 unit.textContent=item.unit;
+
 box.append(title,value,unit);
+
 grid.appendChild(box);
+
 });
 
 group.append(heading,grid);
+
 result.appendChild(group);
+
 }
 
 if(result.children.length===0){
+
 result.innerHTML='<div class="message">هنوز آیتمی اضافه نشده است.</div>';
-}
+
 }
 
+}
+
+/* اجرای اولیه */
+
 setupNumberInputs();
-calculateTroops();
-calculateCapacity();
+
+calculateTroopsAndCapacity();
+
 addItem();
 
 </script>
+
 </body>
 </html>
