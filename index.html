@@ -10,305 +10,182 @@
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #0b1019;
-  --panel: #141d2b;
-  --panel2: #1b2738;
-  --gold: #e9b95b;
-  --text: #f3f5fa;
-  --muted: #929fb2;
-  --border: #29374b;
-  --green: #43c994;
-  --red: #ed7777;
+  --bg:#0b1019;
+  --panel:#141d2b;
+  --panel2:#1b2738;
+  --gold:#e9b95b;
+  --text:#f3f5fa;
+  --muted:#929fb2;
+  --border:#29374b;
+  --green:#43c994;
+  --red:#ed7777;
 }
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse at 50% -15%, #26354c 0%, transparent 55%),
-    var(--bg);
-  color: var(--text);
-  font-family: Vazirmatn, sans-serif;
-  min-height: 100vh;
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 50% -15%,#26354c 0%,transparent 55%),var(--bg);
+  color:var(--text);
+  font-family:Vazirmatn,sans-serif;
+  min-height:100vh;
 }
 
-header {
-  text-align: center;
-  padding: 38px 15px 24px;
+header{text-align:center;padding:35px 15px 24px}
+
+.logo{
+  width:62px;height:62px;margin:auto auto 12px;
+  border:1px solid #82652f;border-radius:18px;
+  display:grid;place-items:center;color:var(--gold);
+  font-size:30px;background:linear-gradient(145deg,#29364a,#121925);
 }
 
-.logo {
-  width: 62px;
-  height: 62px;
-  margin: auto auto 12px;
-  border: 1px solid #82652f;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  font-size: 30px;
-  background: linear-gradient(145deg,#29364a,#121925);
-  box-shadow: 0 8px 30px #0005;
+h1{font-size:25px;margin:0;color:var(--gold)}
+header p{color:var(--muted);font-size:13px;margin-top:7px}
+
+.container{width:min(920px,94%);margin:auto;padding-bottom:45px}
+
+.tabs{display:flex;gap:10px;margin:12px 0 20px}
+
+.tab{
+  flex:1;padding:14px 8px;border:1px solid var(--border);
+  background:var(--panel);color:var(--muted);
+  border-radius:12px;font-family:inherit;font-size:14px;
+  font-weight:700;cursor:pointer;
 }
 
-h1 {
-  font-size: 25px;
-  margin: 0;
-  color: var(--gold);
+.tab.active{color:var(--gold);border-color:var(--gold);background:#342b1b}
+
+.card{
+  background:linear-gradient(145deg,#192536,#111a27);
+  border:1px solid var(--border);border-radius:17px;
+  padding:21px;margin-bottom:16px;
 }
 
-header p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 7px;
+.section-title{font-size:16px;font-weight:700;margin:0 0 17px}
+.section-title span{color:var(--gold);margin-left:8px}
+
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+
+select,input{
+  width:100%;background:#0e1724;border:1px solid var(--border);
+  border-radius:10px;padding:12px;color:var(--text);
+  font-family:inherit;font-size:14px;outline:none;
 }
 
-.container {
-  width: min(920px, 94%);
-  margin: auto;
-  padding-bottom: 45px;
+select:focus,input:focus{border-color:var(--gold)}
+
+input{text-align:right;direction:ltr}
+input::placeholder{direction:rtl;text-align:right}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.mode{
+  padding:15px 8px;border:1px solid var(--border);
+  background:#101a28;color:var(--muted);border-radius:12px;
+  font-family:inherit;cursor:pointer;
 }
 
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin: 12px 0 20px;
+.mode.active{border-color:var(--green);color:var(--green);background:#17332e}
+.mode strong{display:block;font-size:14px;margin-bottom:5px}
+.mode small{font-size:11px}
+
+.notice{font-size:12px;color:var(--muted);margin-top:12px;line-height:2}
+
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.resource{
+  padding:16px 8px;background:#101a28;border:1px solid var(--border);
+  border-radius:13px;text-align:center;min-width:0;
 }
 
-.tab {
-  flex: 1;
-  padding: 14px 8px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--muted);
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+.resource small{color:var(--muted);display:block;font-size:12px}
+.resource strong{
+  display:block;font-size:18px;margin-top:8px;
+  direction:ltr;color:var(--gold);overflow-wrap:anywhere;
 }
 
-.tab.active {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: #342b1b;
+.total-box{
+  text-align:center;background:#282519;border:1px solid #66532b;
+  border-radius:12px;padding:13px;margin-bottom:15px;
 }
 
-.card {
-  background: linear-gradient(145deg,#192536,#111a27);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 21px;
-  margin-bottom: 16px;
+.total-box small{color:var(--muted)}
+.total-box strong{display:block;color:var(--gold);font-size:24px;margin-top:4px}
+
+.hidden{display:none!important}
+
+.message{
+  background:#30251a;color:var(--gold);border:1px solid #72572b;
+  padding:14px;border-radius:12px;font-size:13px;line-height:2;
 }
 
-.section-title {
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0 0 17px;
+.primary{
+  width:100%;padding:13px;border:0;border-radius:11px;
+  background:linear-gradient(120deg,#d6a64b,#f1cd7b);
+  color:#17130c;font-family:inherit;font-size:14px;
+  font-weight:800;cursor:pointer;
 }
 
-.section-title span {
-  color: var(--gold);
-  margin-left: 8px;
+.secondary{
+  background:#263448;border:1px solid var(--border);
+  color:var(--text);padding:12px;border-radius:10px;
+  font-family:inherit;cursor:pointer;
 }
 
-label {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 8px;
+.inventory-row{
+  background:#101a28;border:1px solid var(--border);
+  border-radius:13px;padding:13px;margin-bottom:12px;
 }
 
-select, input {
-  width: 100%;
-  background: #0e1724;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
+.row-fields{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:9px;align-items:end;
 }
 
-select:focus, input:focus {
-  border-color: var(--gold);
+.remove{
+  width:100%;margin-top:10px;background:#45232a;
+  border:0;color:#ff9292;border-radius:9px;
+  height:38px;cursor:pointer;font-family:inherit;
 }
 
-.fields {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 14px;
+.inventory-results{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:10px;margin-top:15px;
 }
 
-.modes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.inventory-total{
+  background:#101a28;border:1px solid var(--border);
+  border-radius:13px;padding:15px;text-align:center;
 }
 
-.mode {
-  padding: 15px 8px;
-  border: 1px solid var(--border);
-  background: #101a28;
-  color: var(--muted);
-  border-radius: 12px;
-  font-family: inherit;
-  cursor: pointer;
+.inventory-total small{display:block;color:var(--muted)}
+.inventory-total strong{
+  display:block;color:var(--gold);font-size:18px;
+  direction:ltr;margin-top:7px;overflow-wrap:anywhere;
 }
 
-.mode.active {
-  border-color: var(--green);
-  color: var(--green);
-  background: #17332e;
+.limit-card{
+  border:1px solid var(--green);
+  background:#142c29;border-radius:13px;padding:17px;
+  margin-top:15px;text-align:center;
 }
 
-.mode strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 5px;
+.limit-card strong{
+  display:block;color:var(--green);font-size:25px;margin-top:5px;
 }
 
-.mode small {
-  font-size: 11px;
-}
+footer{text-align:center;color:#657286;font-size:11px;padding:18px}
 
-.notice {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 12px;
-}
-
-.result {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 10px;
-}
-
-.resource {
-  padding: 16px 8px;
-  background: #101a28;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  text-align: center;
-}
-
-.resource small {
-  color: var(--muted);
-  display: block;
-  font-size: 12px;
-}
-
-.resource strong {
-  display: block;
-  font-size: 18px;
-  margin-top: 8px;
-  direction: ltr;
-  color: var(--gold);
-  overflow-wrap: anywhere;
-}
-
-.total-box {
-  text-align: center;
-  background: #282519;
-  border: 1px solid #66532b;
-  border-radius: 12px;
-  padding: 13px;
-  margin-bottom: 15px;
-}
-
-.total-box small { color: var(--muted); }
-.total-box strong {
-  display: block;
-  color: var(--gold);
-  font-size: 24px;
-  margin-top: 4px;
-}
-
-.hidden { display: none !important; }
-
-.message {
-  background: #30251a;
-  color: var(--gold);
-  border: 1px solid #72572b;
-  padding: 14px;
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.item-row {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr auto;
-  gap: 8px;
-  align-items: end;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 10px;
-  background: #101a28;
-}
-
-.remove {
-  background: #45232a;
-  border: 0;
-  color: #ff9292;
-  border-radius: 9px;
-  height: 43px;
-  width: 38px;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-.primary {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  border-radius: 11px;
-  background: linear-gradient(120deg,#d6a64b,#f1cd7b);
-  color: #17130c;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.secondary {
-  background: #263448;
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 12px;
-  border-radius: 10px;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.inventory-results {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 10px;
-  margin-top: 16px;
-}
-
-footer {
-  text-align: center;
-  color: #657286;
-  font-size: 11px;
-  padding: 18px;
-}
-
-@media(max-width:600px) {
-  header { padding-top: 25px; }
-  h1 { font-size: 21px; }
-  .card { padding: 15px; }
-  .item-row {
-    grid-template-columns: 1fr 1fr;
-  }
-  .item-row .item-name { grid-column: span 2; }
-  .item-row .remove { width: 100%; }
-  .resource strong { font-size: 15px; }
+@media(max-width:600px){
+  header{padding-top:25px}
+  h1{font-size:21px}
+  .card{padding:15px}
+  .resource strong,.inventory-total strong{font-size:15px}
+  .row-fields{grid-template-columns:1fr 1fr}
+  .row-fields .type-field{grid-column:span 2}
 }
 </style>
 </head>
@@ -323,376 +200,596 @@ footer {
 
 <main class="container">
 
-  <div class="tabs">
-    <button class="tab active" onclick="showPage('troops',this)">
-      ⚔️ محاسبه ساخت نیرو
-    </button>
-    <button class="tab" onclick="showPage('inventory',this)">
-      📦 موجودی آیتم‌ها
-    </button>
+<div class="tabs">
+  <button class="tab active" onclick="showPage('troops',this)">
+    ⚔️ محاسبه نیرو
+  </button>
+  <button class="tab" onclick="showPage('inventory',this)">
+    📦 موجودی آیتم‌ها
+  </button>
+</div>
+
+<!-- صفحه ساخت نیرو -->
+
+<section id="troops">
+
+  <div class="card">
+    <h2 class="section-title"><span>01</span> انتخاب دسته نیرو</h2>
+    <label>نوع نیرو</label>
+    <select id="troopType" onchange="calculateTroops()">
+      <option value="cavalry">سواره نظام</option>
+      <option value="archer">کماندار</option>
+      <option value="infantry">پیاده نظام</option>
+    </select>
   </div>
 
-  <!-- TROOP CALCULATOR -->
+  <div class="card">
+    <h2 class="section-title"><span>02</span> انتخاب سطح نیرو</h2>
+    <label>Tier نیرو</label>
+    <select id="tier" onchange="calculateTroops()">
+      <option value="T1">T1</option>
+      <option value="T2">T2</option>
+      <option value="T3">T3</option>
+      <option value="T4">T4</option>
+      <option value="T5">T5</option>
+    </select>
+  </div>
 
-  <section id="troops">
+  <div class="card">
+    <h2 class="section-title"><span>03</span> روش ساخت</h2>
 
-    <div class="card">
-      <h2 class="section-title"><span>01</span> انتخاب دسته نیرو</h2>
-      <label>نوع نیرو</label>
-      <select id="troopType" onchange="calculate()">
-        <option value="cavalry">سواره نظام</option>
-        <option value="archer">کماندار</option>
-        <option value="infantry">پیاده نظام</option>
-      </select>
-    </div>
+    <div class="modes">
+      <button class="mode active" id="normal" onclick="setMode('normal')">
+        <strong>حالت عادی</strong>
+        <small>بدون تخفیف</small>
+      </button>
 
-    <div class="card">
-      <h2 class="section-title"><span>02</span> انتخاب سطح نیرو</h2>
-      <label>Tier نیرو</label>
-      <select id="tier" onchange="calculate()">
-        <option value="T1">T1</option>
-        <option value="T2">T2</option>
-        <option value="T3">T3</option>
-        <option value="T4">T4</option>
-        <option value="T5">T5</option>
-      </select>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title"><span>03</span> روش ساخت</h2>
-
-      <div class="modes">
-        <button class="mode active" id="normal"
-          onclick="setMode('normal')">
-          <strong>حالت عادی</strong>
-          <small>بدون تخفیف</small>
-        </button>
-
-        <button class="mode" id="alliance"
-          onclick="setMode('alliance')">
-          <strong>اتحاد سرور</strong>
-          <small>۵٪ تخفیف منابع</small>
-        </button>
-      </div>
-
-      <p class="notice">
-        تخفیف اتحاد سرور روی چوب، آهن و طلا اعمال می‌شود.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title"><span>04</span> تعداد نیرو</h2>
-      <label>تعداد نیروهایی که می‌خواهید بسازید</label>
-      <input id="quantity" type="number" min="0"
-        value="1000" oninput="calculate()">
-    </div>
-
-    <div id="troopResult" class="card">
-      <h2 class="section-title">نتیجه محاسبات</h2>
-
-      <div id="calculated" class="hidden">
-        <div class="total-box">
-          <small>تعداد کل نیرو</small>
-          <strong id="totalTroops">0</strong>
-        </div>
-
-        <div class="result">
-          <div class="resource">
-            <small>🪵 چوب</small>
-            <strong id="wood">0</strong>
-          </div>
-          <div class="resource">
-            <small>⛓️ آهن</small>
-            <strong id="iron">0</strong>
-          </div>
-          <div class="resource">
-            <small>🪙 طلا</small>
-            <strong id="gold">0</strong>
-          </div>
-        </div>
-
-        <p class="notice" id="modeDescription"></p>
-      </div>
-
-      <div id="missing" class="message hidden">
-        اطلاعات هزینه ساخت این مدل هنوز به ماشین حساب اضافه نشده است.
-      </div>
-
-      <div id="invalid" class="message hidden">
-        لطفاً تعداد معتبر و بزرگ‌تر از صفر وارد کنید.
-      </div>
-    </div>
-
-  </section>
-
-  <!-- INVENTORY CALCULATOR -->
-
-  <section id="inventory" class="hidden">
-
-    <div class="card">
-      <h2 class="section-title"><span>01</span> موجودی آیتم‌ها</h2>
-      <p class="notice">
-        نام آیتم، تعداد و ارزش هر آیتم را وارد کنید.
-        می‌توانید برای هر آیتم واحد جداگانه انتخاب کنید.
-      </p>
-
-      <div id="items"></div>
-
-      <button class="secondary" style="width:100%"
-        onclick="addItem()">
-        ＋ افزودن آیتم جدید
+      <button class="mode" id="alliance" onclick="setMode('alliance')">
+        <strong>اتحاد سرور</strong>
+        <small>۵٪ تخفیف منابع</small>
       </button>
     </div>
 
-    <div class="card">
-      <h2 class="section-title"><span>02</span> مجموع موجودی</h2>
-      <div id="inventoryResults" class="inventory-results">
-        <div class="message">هنوز آیتمی وارد نشده است.</div>
+    <p class="notice">تخفیف اتحاد روی تمام منابع اعمال می‌شود.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span>04</span> محاسبه هزینه ساخت</h2>
+
+    <label>تعداد نیرو موردنظر</label>
+    <input id="quantity" class="number-input" type="text"
+      inputmode="numeric" placeholder="تعداد نیرو"
+      value="1,000" oninput="calculateTroops()">
+
+    <div id="troopResult" class="hidden" style="margin-top:20px">
+      <div class="total-box">
+        <small>تعداد نیرو</small>
+        <strong id="totalTroops">0</strong>
+      </div>
+
+      <div class="result">
+        <div class="resource">
+          <small>🪵 چوب</small>
+          <strong id="wood">0</strong>
+        </div>
+        <div class="resource">
+          <small>⛓️ آهن</small>
+          <strong id="iron">0</strong>
+        </div>
+        <div class="resource">
+          <small>🪙 طلا</small>
+          <strong id="gold">0</strong>
+        </div>
+      </div>
+
+      <p class="notice" id="modeDescription"></p>
+    </div>
+
+    <div id="missing" class="message hidden" style="margin-top:15px">
+      اطلاعات هزینه ساخت این مدل هنوز اضافه نشده است.
+    </div>
+
+    <div id="invalid" class="message hidden" style="margin-top:15px">
+      لطفاً تعداد معتبر و بزرگ‌تر از صفر وارد کنید.
+    </div>
+  </div>
+
+  <!-- محاسبه نیرو بر اساس موجودی منابع -->
+
+  <div class="card">
+    <h2 class="section-title"><span>05</span> چند نیرو می‌توانم بسازم؟</h2>
+
+    <p class="notice">
+      موجودی منابع خود را وارد کنید. می‌توانید هر سه منبع یا فقط یک یا دو منبع را وارد کنید.
+      منابع خالی در محاسبه محدودیت لحاظ نمی‌شوند.
+    </p>
+
+    <div class="fields">
+      <div>
+        <label>🪵 موجودی چوب</label>
+        <input id="availableWood" class="number-input"
+          type="text" inputmode="numeric"
+          placeholder="مقدار چوب" oninput="calculateCapacity()">
+      </div>
+
+      <div>
+        <label>⛓️ موجودی آهن</label>
+        <input id="availableIron" class="number-input"
+          type="text" inputmode="numeric"
+          placeholder="مقدار آهن" oninput="calculateCapacity()">
+      </div>
+
+      <div>
+        <label>🪙 موجودی طلا</label>
+        <input id="availableGold" class="number-input"
+          type="text" inputmode="numeric"
+          placeholder="مقدار طلا" oninput="calculateCapacity()">
       </div>
     </div>
 
-  </section>
+    <div id="capacityResult" class="hidden">
+      <div class="limit-card">
+        <small>حداکثر تعداد نیروی قابل ساخت بر اساس منابع واردشده</small>
+        <strong id="maxTroops">0</strong>
+        <small id="limitingResource"></small>
+      </div>
+
+      <h3 style="font-size:14px;margin-top:20px">مصرف منابع برای این تعداد نیرو</h3>
+
+      <div class="result">
+        <div class="resource">
+          <small>🪵 چوب</small>
+          <strong id="usedWood">0</strong>
+        </div>
+        <div class="resource">
+          <small>⛓️ آهن</small>
+          <strong id="usedIron">0</strong>
+        </div>
+        <div class="resource">
+          <small>🪙 طلا</small>
+          <strong id="usedGold">0</strong>
+        </div>
+      </div>
+
+      <p class="notice" id="capacityNote"></p>
+    </div>
+
+    <div id="capacityEmpty" class="message" style="margin-top:15px">
+      حداقل موجودی یک منبع را وارد کنید.
+    </div>
+
+    <div id="capacityMissing" class="message hidden" style="margin-top:15px">
+      هزینه ساخت این مدل هنوز مشخص نشده است.
+    </div>
+  </div>
+
+</section>
+
+<!-- صفحه موجودی آیتم‌ها -->
+
+<section id="inventory" class="hidden">
+
+  <div class="card">
+    <h2 class="section-title"><span>01</span> انتخاب آیتم‌ها</h2>
+
+    <p class="notice">
+      نوع منبع و اندازه بسته را انتخاب کنید و تعداد بسته‌هایی که دارید وارد کنید.
+      می‌توانید چندین ردیف اضافه کنید.
+    </p>
+
+    <div id="items"></div>
+
+    <button class="secondary" style="width:100%" onclick="addItem()">
+      ＋ افزودن آیتم جدید
+    </button>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span>02</span> مجموع موجودی شما</h2>
+
+    <div class="inventory-results" id="inventoryResults">
+      <div class="message">هنوز آیتمی اضافه نشده است.</div>
+    </div>
+  </div>
+
+</section>
 
 </main>
 
-<footer>
-  SPARTAN CALCULATOR · Version 1.0
-</footer>
+<footer>SPARTAN CALCULATOR · Version 2.0</footer>
 
 <script>
 
 // اطلاعات هزینه ساخت هر واحد نیرو
-// ترتیب منابع: چوب، آهن، طلا
+// مقادیر: چوب، آهن، طلا
 
 const troopData = {
-  cavalry: {
-    T3: { wood:120, iron:80, gold:8 },
-    T4: { wood:800, iron:600, gold:400 }
+  cavalry:{
+    T3:{wood:120,iron:80,gold:8},
+    T4:{wood:800,iron:600,gold:400}
   },
-
-  archer: {
-    T3: { wood:0, iron:198, gold:8 },
-    T4: { wood:0, iron:1300, gold:400 }
+  archer:{
+    T3:{wood:0,iron:198,gold:8},
+    T4:{wood:0,iron:1300,gold:400}
   },
-
-  infantry: {
-    T3: { wood:198, iron:0, gold:8 },
-    T4: { wood:1300, iron:0, gold:400 }
+  infantry:{
+    T3:{wood:198,iron:0,gold:8},
+    T4:{wood:1300,iron:0,gold:400}
   }
 };
 
 let mode = "normal";
 
-// تغییر صفحه
-function showPage(page, button) {
-  document.getElementById("troops").classList.toggle(
-    "hidden", page !== "troops"
-  );
+const itemOptions = {
+  wood:[
+    {name:"50 هزار",value:50000},
+    {name:"150 هزار",value:150000},
+    {name:"500 هزار",value:500000},
+    {name:"1.5 میلیون",value:1500000},
+    {name:"5 میلیون",value:5000000}
+  ],
 
-  document.getElementById("inventory").classList.toggle(
-    "hidden", page !== "inventory"
-  );
+  iron:[
+    {name:"50 هزار",value:50000},
+    {name:"150 هزار",value:150000},
+    {name:"500 هزار",value:500000},
+    {name:"1.5 میلیون",value:1500000},
+    {name:"5 میلیون",value:5000000}
+  ],
 
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.remove("active");
+  gold:[
+    {name:"15 هزار",value:15000},
+    {name:"50 هزار",value:50000},
+    {name:"200 هزار",value:200000},
+    {name:"600 هزار",value:600000},
+    {name:"2 میلیون",value:2000000}
+  ],
+
+  wheat:[
+    {name:"150 هزار",value:150000},
+    {name:"500 هزار",value:500000},
+    {name:"2 میلیون",value:2000000},
+    {name:"6 میلیون",value:6000000},
+    {name:"20 میلیون",value:20000000}
+  ],
+
+  speed:[
+    {name:"1 ساعت",value:1},
+    {name:"3 ساعت",value:3},
+    {name:"8 ساعت",value:8},
+    {name:"15 ساعت",value:15},
+    {name:"24 ساعت",value:24},
+    {name:"3 روز",value:72}
+  ]
+};
+
+const itemNames = {
+  wood:"چوب",
+  iron:"آهن",
+  gold:"طلا",
+  wheat:"گندم",
+  speed:"تسریع"
+};
+
+const numberFormat = new Intl.NumberFormat("en-US",{
+  maximumFractionDigits:2
+});
+
+function formatNumber(value){
+  return numberFormat.format(value);
+}
+
+function getNumber(id){
+  const value=document.getElementById(id).value.replace(/,/g,"").trim();
+  if(value==="") return null;
+  const number=Number(value);
+  return Number.isFinite(number) && number>=0 ? number : null;
+}
+
+// جدا کردن اعداد سه رقم سه رقم
+
+function setupNumberInputs(){
+  document.querySelectorAll(".number-input").forEach(input=>{
+    input.addEventListener("input",function(){
+      const raw=this.value.replace(/,/g,"").replace(/[^\d]/g,"");
+      this.value=raw ? formatNumber(Number(raw)) : "";
+    });
   });
+}
 
+function showPage(page,button){
+  document.getElementById("troops").classList.toggle("hidden",page!=="troops");
+  document.getElementById("inventory").classList.toggle("hidden",page!=="inventory");
+
+  document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
   button.classList.add("active");
 }
 
-// تغییر روش ساخت
-function setMode(value) {
-  mode = value;
+function setMode(value){
+  mode=value;
 
-  document.getElementById("normal").classList.toggle(
-    "active", value === "normal"
-  );
+  document.getElementById("normal").classList.toggle("active",value==="normal");
+  document.getElementById("alliance").classList.toggle("active",value==="alliance");
 
-  document.getElementById("alliance").classList.toggle(
-    "active", value === "alliance"
-  );
-
-  calculate();
+  calculateTroops();
+  calculateCapacity();
 }
 
-// فرمت اعداد
-function formatNumber(value) {
-  return new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 2
-  }).format(value);
+function getUnitCost(){
+  const type=document.getElementById("troopType").value;
+  const tier=document.getElementById("tier").value;
+
+  const unit=troopData[type]?.[tier];
+
+  if(!unit) return null;
+
+  const discount=mode==="alliance"?0.95:1;
+
+  return {
+    wood:unit.wood*discount,
+    iron:unit.iron*discount,
+    gold:unit.gold*discount
+  };
 }
 
-// محاسبه هزینه ساخت نیرو
-function calculate() {
+// محاسبه هزینه تعداد مشخص نیرو
 
-  const type = document.getElementById("troopType").value;
-  const tier = document.getElementById("tier").value;
-  const quantity = Number(document.getElementById("quantity").value);
+function calculateTroops(){
 
-  const calculated = document.getElementById("calculated");
-  const missing = document.getElementById("missing");
-  const invalid = document.getElementById("invalid");
+  const result=document.getElementById("troopResult");
+  const missing=document.getElementById("missing");
+  const invalid=document.getElementById("invalid");
 
-  calculated.classList.add("hidden");
+  result.classList.add("hidden");
   missing.classList.add("hidden");
   invalid.classList.add("hidden");
 
-  if (!Number.isFinite(quantity) || quantity <= 0) {
+  const quantity=getNumber("quantity");
+
+  if(quantity===null || quantity<=0){
     invalid.classList.remove("hidden");
     return;
   }
 
-  const unit = troopData[type]?.[tier];
+  const unit=getUnitCost();
 
-  if (!unit) {
+  if(!unit){
     missing.classList.remove("hidden");
     return;
   }
 
-  const discount = mode === "alliance" ? 0.95 : 1;
+  document.getElementById("totalTroops").textContent=formatNumber(quantity);
+  document.getElementById("wood").textContent=formatNumber(quantity*unit.wood);
+  document.getElementById("iron").textContent=formatNumber(quantity*unit.iron);
+  document.getElementById("gold").textContent=formatNumber(quantity*unit.gold);
 
-  const wood = quantity * unit.wood * discount;
-  const iron = quantity * unit.iron * discount;
-  const gold = quantity * unit.gold * discount;
+  document.getElementById("modeDescription").textContent=
+    mode==="alliance"
+    ?"تخفیف ۵ درصدی اتحاد سرور روی تمام منابع اعمال شده است."
+    :"محاسبه بر اساس هزینه عادی ساخت نیرو انجام شده است.";
 
-  document.getElementById("totalTroops").textContent =
-    formatNumber(quantity);
-
-  document.getElementById("wood").textContent =
-    formatNumber(wood);
-
-  document.getElementById("iron").textContent =
-    formatNumber(iron);
-
-  document.getElementById("gold").textContent =
-    formatNumber(gold);
-
-  document.getElementById("modeDescription").textContent =
-    mode === "alliance"
-    ? "تخفیف ۵ درصدی اتحاد سرور اعمال شده است."
-    : "هزینه‌ها بر اساس حالت عادی محاسبه شده‌اند.";
-
-  calculated.classList.remove("hidden");
+  result.classList.remove("hidden");
 }
 
-// بخش موجودی آیتم‌ها
+// محاسبه تعداد نیرو با توجه به منابع موجود
 
-const units = [
-  "عدد",
-  "چوب",
-  "آهن",
-  "طلا",
-  "دقیقه",
-  "ساعت",
-  "روز"
-];
+function calculateCapacity(){
 
-function addItem() {
+  const result=document.getElementById("capacityResult");
+  const empty=document.getElementById("capacityEmpty");
+  const missing=document.getElementById("capacityMissing");
 
-  const container = document.getElementById("items");
+  result.classList.add("hidden");
+  empty.classList.add("hidden");
+  missing.classList.add("hidden");
 
-  const row = document.createElement("div");
-  row.className = "item-row";
+  const unit=getUnitCost();
 
-  row.innerHTML = `
-    <div class="item-name">
-      <label>نام آیتم</label>
-      <input type="text" class="item-title"
-        placeholder="مثلاً بسته چوب">
+  if(!unit){
+    missing.classList.remove("hidden");
+    return;
+  }
+
+  const resources=[
+    {id:"availableWood",name:"چوب",cost:unit.wood},
+    {id:"availableIron",name:"آهن",cost:unit.iron},
+    {id:"availableGold",name:"طلا",cost:unit.gold}
+  ];
+
+  const limits=[];
+
+  resources.forEach(resource=>{
+    const value=getNumber(resource.id);
+
+    if(value!==null && resource.cost>0){
+      limits.push({
+        name:resource.name,
+        amount:Math.floor(value/resource.cost)
+      });
+    }
+  });
+
+  if(limits.length===0){
+    empty.classList.remove("hidden");
+    return;
+  }
+
+  const maximum=Math.min(...limits.map(item=>item.amount));
+  const limiting=limits.filter(item=>item.amount===maximum);
+
+  document.getElementById("maxTroops").textContent=formatNumber(maximum);
+
+  document.getElementById("limitingResource").textContent=
+    "منبع محدودکننده: "+limiting.map(item=>item.name).join(" و ");
+
+  document.getElementById("usedWood").textContent=formatNumber(maximum*unit.wood);
+  document.getElementById("usedIron").textContent=formatNumber(maximum*unit.iron);
+  document.getElementById("usedGold").textContent=formatNumber(maximum*unit.gold);
+
+  const notes=resources.map(resource=>{
+    const available=getNumber(resource.id);
+
+    if(available===null) return null;
+    if(resource.cost===0) return resource.name+" برای این نیرو مصرف نمی‌شود.";
+
+    return resource.name+" باقی‌مانده: "+
+      formatNumber(available-maximum*resource.cost);
+  }).filter(Boolean);
+
+  document.getElementById("capacityNote").textContent=notes.join(" | ");
+
+  result.classList.remove("hidden");
+}
+
+// ساخت ردیف آیتم‌ها
+
+function addItem(){
+
+  const container=document.getElementById("items");
+  const row=document.createElement("div");
+
+  row.className="inventory-row";
+
+  row.innerHTML=`
+    <div class="row-fields">
+
+      <div class="type-field">
+        <label>نوع منبع</label>
+        <select class="item-type">
+          <option value="wood">🪵 چوب</option>
+          <option value="iron">⛓️ آهن</option>
+          <option value="gold">🪙 طلا</option>
+          <option value="wheat">🌾 گندم</option>
+          <option value="speed">⏱️ تسریع</option>
+        </select>
+      </div>
+
+      <div>
+        <label>نوع بسته</label>
+        <select class="item-package"></select>
+      </div>
+
+      <div>
+        <label>تعداد بسته</label>
+        <input type="text" inputmode="numeric"
+          class="item-count number-input"
+          value="1">
+      </div>
+
     </div>
 
-    <div>
-      <label>تعداد</label>
-      <input type="number" min="0" value="1"
-        class="item-count">
-    </div>
-
-    <div>
-      <label>ارزش هر آیتم</label>
-      <input type="number" min="0" value="0"
-        class="item-value">
-    </div>
-
-    <div>
-      <label>واحد</label>
-      <select class="item-unit">
-        ${units.map(unit =>
-          `<option value="${unit}">${unit}</option>`
-        ).join("")}
-      </select>
-    </div>
-
-    <button class="remove" type="button"
-      onclick="this.parentElement.remove();calculateInventory()">
-      ×
-    </button>
+    <button class="remove" type="button">حذف این ردیف ×</button>
   `;
 
   container.appendChild(row);
 
-  row.querySelectorAll("input,select").forEach(element => {
-    element.addEventListener("input", calculateInventory);
-    element.addEventListener("change", calculateInventory);
-  });
+  const typeSelect=row.querySelector(".item-type");
+  const packageSelect=row.querySelector(".item-package");
+  const countInput=row.querySelector(".item-count");
 
-  calculateInventory();
-}
+  function updatePackages(){
 
-// جمع کردن موجودی بر اساس واحد
-function calculateInventory() {
+    const type=typeSelect.value;
 
-  const rows = document.querySelectorAll(".item-row");
-  const totals = {};
+    packageSelect.innerHTML="";
 
-  rows.forEach(row => {
+    itemOptions[type].forEach((item,index)=>{
+      const option=document.createElement("option");
+      option.value=index;
+      option.textContent=item.name;
+      packageSelect.appendChild(option);
+    });
 
-    const name = row.querySelector(".item-title").value.trim();
-    const count = Number(row.querySelector(".item-count").value);
-    const value = Number(row.querySelector(".item-value").value);
-    const unit = row.querySelector(".item-unit").value;
-
-    if (!Number.isFinite(count) || !Number.isFinite(value) ||
-        count < 0 || value < 0) return;
-
-    const total = count * value;
-
-    if (!totals[unit]) totals[unit] = 0;
-
-    totals[unit] += total;
-  });
-
-  const result = document.getElementById("inventoryResults");
-
-  result.innerHTML = "";
-
-  const keys = Object.keys(totals);
-
-  if (keys.length === 0) {
-    result.innerHTML =
-      '<div class="message">هنوز آیتمی وارد نشده است.</div>';
-    return;
+    calculateInventory();
   }
 
-  keys.forEach(unit => {
+  typeSelect.addEventListener("change",updatePackages);
+  packageSelect.addEventListener("change",calculateInventory);
+  countInput.addEventListener("input",calculateInventory);
 
-    const box = document.createElement("div");
-    box.className = "resource";
+  row.querySelector(".remove").addEventListener("click",()=>{
+    row.remove();
+    calculateInventory();
+  });
 
-    const title = document.createElement("small");
-    title.textContent = "مجموع " + unit;
+  countInput.addEventListener("input",function(){
+    const raw=this.value.replace(/,/g,"").replace(/[^\d]/g,"");
+    this.value=raw?formatNumber(Number(raw)):"";
+  });
 
-    const value = document.createElement("strong");
-    value.textContent = formatNumber(totals[unit]);
+  updatePackages();
+}
 
-    box.append(title, value);
+// محاسبه مجموع آیتم‌ها
+
+function calculateInventory(){
+
+  const totals={
+    wood:0,
+    iron:0,
+    gold:0,
+    wheat:0,
+    speed:0
+  };
+
+  document.querySelectorAll(".inventory-row").forEach(row=>{
+
+    const type=row.querySelector(".item-type").value;
+    const packageIndex=Number(row.querySelector(".item-package").value);
+    const countText=row.querySelector(".item-count").value.replace(/,/g,"").trim();
+    const count=countText===""?0:Number(countText);
+
+    if(!Number.isFinite(count)||count<0)return;
+
+    const pack=itemOptions[type][packageIndex];
+
+    if(pack) totals[type]+=pack.value*count;
+  });
+
+  const result=document.getElementById("inventoryResults");
+  result.innerHTML="";
+
+  const displayOrder=["wood","iron","gold","wheat","speed"];
+
+  displayOrder.forEach(type=>{
+
+    if(totals[type]===0)return;
+
+    const box=document.createElement("div");
+    box.className="inventory-total";
+
+    const title=document.createElement("small");
+    title.textContent="مجموع "+itemNames[type];
+
+    const value=document.createElement("strong");
+
+    if(type==="speed"){
+      const days=Math.floor(totals.speed/24);
+      const hours=totals.speed%24;
+
+      value.textContent=
+        days+" روز و "+formatNumber(hours)+" ساعت";
+    }else{
+      value.textContent=formatNumber(totals[type]);
+    }
+
+    box.append(title,value);
     result.appendChild(box);
   });
+
+  if(result.children.length===0){
+    result.innerHTML='<div class="message">هنوز آیتمی اضافه نشده است.</div>';
+  }
 }
 
 // شروع برنامه
-calculate();
+
+setupNumberInputs();
+calculateTroops();
+calculateCapacity();
 addItem();
 
 </script>
+
 </body>
 </html>
