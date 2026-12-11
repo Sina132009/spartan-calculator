@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -484,6 +485,11 @@ value="1,000" oninput="calculateTroopsAndCapacity()">
 <small>⏱️ تسریع کل موردنیاز (ساعت)</small>
 <strong id="speedCost">ابتدا تسریع مبنا را وارد کنید</strong>
 </div>
+
+<div class="resource" style="grid-column:1/-1">
+<small>⚡ پاور کل نیروها</small>
+<strong id="troopPower">0</strong>
+</div>
 </div>
 
 <p class="notice" id="modeDescription"></p>
@@ -584,6 +590,11 @@ oninput="calculateCapacity()">
 <strong id="usedSpeed">نامشخص</strong>
 </div>
 
+<div class="resource" style="grid-column:1/-1">
+<small>⚡ پاور نیروهای قابل ساخت</small>
+<strong id="capacityPower">0</strong>
+</div>
+
 </div>
 
 <h3 style="font-size:14px;margin-top:20px">موجودی باقی‌مانده</h3>
@@ -633,6 +644,52 @@ oninput="calculateCapacity()">
 </div>
 
 </div>
+
+<!-- محاسبه تعداد نیرو بر اساس پاور موردنظر -->
+<div class="card">
+<h2 class="section-title"><span>07</span> محاسبه نیرو بر اساس پاور</h2>
+
+<label>مقدار پاوری که می‌خواهی داشته باشی</label>
+<input id="targetPower" class="number-input" type="text" inputmode="numeric" placeholder="مثلاً 2,400,000" oninput="calculatePowerTarget()">
+
+<div id="powerTargetResult" class="hidden" style="margin-top:20px">
+<div class="total-box">
+<small>تعداد نیروی موردنیاز</small>
+<strong id="powerTroopCount">0</strong>
+</div>
+
+<div class="result">
+<div class="resource" style="grid-column:1/-1">
+<small>⚡ پاور نهایی نیروها</small>
+<strong id="powerAchieved">0</strong>
+</div>
+<div class="resource">
+<small>🪵 چوب</small>
+<strong id="powerWood">0</strong>
+</div>
+<div class="resource">
+<small>⛓️ آهن</small>
+<strong id="powerIron">0</strong>
+</div>
+<div class="resource">
+<small>🪙 طلا</small>
+<strong id="powerGold">0</strong>
+</div>
+<div class="resource">
+<small>🌾 گندم</small>
+<strong id="powerWheat">0</strong>
+</div>
+<div class="resource" style="grid-column:1/-1">
+<small>⏱️ تسریع موردنیاز (ساعت)</small>
+<strong id="powerSpeed">ابتدا تسریع مبنا را وارد کنید</strong>
+</div>
+</div>
+<p class="notice" id="powerModeDescription"></p>
+</div>
+
+<div id="powerTargetInvalid" class="message hidden" style="margin-top:15px">مقدار پاور باید عددی بزرگ‌تر از صفر باشد.</div>
+<div id="powerTargetMissing" class="message hidden" style="margin-top:15px">هزینه منابع ساخت این سطح نیرو هنوز در برنامه ثبت نشده است؛ بنابراین محاسبه منابع ممکن نیست.</div>
+</div>
 </section>
 
 <!-- موجودی آیتم‌ها -->
@@ -664,7 +721,7 @@ oninput="calculateCapacity()">
 
 </main>
 
-<footer>SPARTAN CALCULATOR · Version 4.0</footer>
+<footer>SPARTAN CALCULATOR · Version 4.1</footer>
 
 <script>
 
@@ -672,22 +729,31 @@ const troopData={
 
 cavalry:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
-T3:{wood:120,iron:80,gold:8,wheat:0},
+T3:{wood:120,iron:100,gold:8,wheat:0},
 T4:{wood:800,iron:600,gold:400,wheat:0}
 },
 
 archer:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
-T3:{wood:0,iron:198,gold:8,wheat:0},
-T4:{wood:0,iron:1300,gold:400,wheat:0}
+T3:{wood:0,iron:136,gold:8,wheat:0},
+T4:{wood:0,iron:960,gold:400,wheat:0}
 },
 
 infantry:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
-T3:{wood:198,iron:0,gold:8,wheat:0},
-T4:{wood:1300,iron:0,gold:400,wheat:0}
+T3:{wood:192,iron:0,gold:8,wheat:0},
+T4:{wood:1280,iron:0,gold:400,wheat:0}
 }
 
+};
+
+// مقدار پاور هر نیرو؛ برای سواره، کماندار و پیاده یکسان است.
+const powerPerTier={
+T1:2,
+T2:8,
+T3:24,
+T4:36,
+T5:54
 };
 
 let mode="normal";
@@ -877,6 +943,8 @@ return;
 
 document.getElementById("totalTroops").textContent=fmt(quantity);
 
+document.getElementById("troopPower").textContent=fmt(quantity*powerPerTier[document.getElementById("tier").value]);
+
 document.getElementById("wood").textContent=fmt(quantity*unit.wood);
 
 document.getElementById("iron").textContent=fmt(quantity*unit.iron);
@@ -1013,6 +1081,8 @@ const limiting=limits.filter(x=>x.amount===maximum);
 
 document.getElementById("maxTroops").textContent=fmt(maximum);
 
+document.getElementById("capacityPower").textContent=fmt(maximum*powerPerTier[document.getElementById("tier").value]);
+
 document.getElementById("limitingResource").textContent=
 "منبع محدودکننده: "+limiting.map(x=>x.name).join(" و ");
 
@@ -1095,11 +1165,61 @@ return available===null?"وارد نشده":fmt(available-used);
 
 }
 
+/* محاسبه تعداد نیرو و منابع لازم بر اساس پاور هدف */
+function calculatePowerTarget(){
+
+const result=document.getElementById("powerTargetResult");
+const invalid=document.getElementById("powerTargetInvalid");
+const missing=document.getElementById("powerTargetMissing");
+
+result.classList.add("hidden");
+invalid.classList.add("hidden");
+missing.classList.add("hidden");
+
+const wantedPower=getNumber("targetPower");
+if(wantedPower===null||wantedPower<=0){
+if(document.getElementById("targetPower").value.trim()!=="")invalid.classList.remove("hidden");
+return;
+}
+
+const tier=document.getElementById("tier").value;
+const powerUnit=powerPerTier[tier];
+const quantity=Math.ceil(wantedPower/powerUnit);
+const unit=getUnitCost();
+
+document.getElementById("powerTroopCount").textContent=fmt(quantity);
+document.getElementById("powerAchieved").textContent=fmt(quantity*powerUnit);
+
+if(unit){
+document.getElementById("powerWood").textContent=fmt(quantity*unit.wood);
+document.getElementById("powerIron").textContent=fmt(quantity*unit.iron);
+document.getElementById("powerGold").textContent=fmt(quantity*unit.gold);
+document.getElementById("powerWheat").textContent=fmt(quantity*unit.wheat);
+}else{
+document.getElementById("powerWood").textContent="ثبت نشده";
+document.getElementById("powerIron").textContent="ثبت نشده";
+document.getElementById("powerGold").textContent="ثبت نشده";
+document.getElementById("powerWheat").textContent="ثبت نشده";
+missing.classList.remove("hidden");
+}
+
+const speedPerUnit=getSpeedPerUnit();
+document.getElementById("powerSpeed").textContent=
+speedPerUnit===null?"ابتدا تسریع مبنا را وارد کنید":fmt(quantity*speedPerUnit)+" ساعت";
+
+document.getElementById("powerModeDescription").textContent=
+mode==="alliance"?"تخفیف ۵ درصدی اتحاد روی منابع ساخت اعمال شده است.":"محاسبه بر اساس هزینه عادی ساخت انجام شده است.";
+
+result.classList.remove("hidden");
+}
+
 function calculateTroopsAndCapacity(){
 
 calculateTroops();
 
 calculateCapacity();
+
+calculatePowerTarget();
 
 }
 
