@@ -416,7 +416,6 @@ h1{font-size:21px}
 <p class="notice">تخفیف ۵ درصدی روی هزینه منابع ساخت اعمال می‌شود.</p>
 </div>
 
-<!-- محاسبه تسریع مبنا -->
 <div class="card">
 <h2 class="section-title"><span>04</span> محاسبه تسریع مبنا</h2>
 
@@ -444,7 +443,6 @@ oninput="calculateTroopsAndCapacity()">
 </p>
 </div>
 
-<!-- محاسبه تعداد نهایی نیرو -->
 <div class="card">
 <h2 class="section-title"><span>05</span> محاسبه هزینه ساخت</h2>
 
@@ -504,7 +502,6 @@ value="1,000" oninput="calculateTroopsAndCapacity()">
 </div>
 </div>
 
-<!-- محاسبه ظرفیت ساخت -->
 <div class="card">
 <h2 class="section-title"><span>06</span> چند نیرو می‌توانم بسازم؟</h2>
 
@@ -645,7 +642,6 @@ oninput="calculateCapacity()">
 
 </div>
 
-<!-- محاسبه تعداد نیرو بر اساس پاور موردنظر -->
 <div class="card">
 <h2 class="section-title"><span>07</span> محاسبه نیرو بر اساس پاور</h2>
 
@@ -692,7 +688,6 @@ oninput="calculateCapacity()">
 </div>
 </section>
 
-<!-- موجودی آیتم‌ها -->
 <section id="inventory" class="hidden">
 
 <div class="card">
@@ -721,7 +716,7 @@ oninput="calculateCapacity()">
 
 </main>
 
-<footer>SPARTAN CALCULATOR · Version 4.1</footer>
+<footer>SPARTAN CALCULATOR · Version 4.2</footer>
 
 <script>
 
@@ -730,24 +725,26 @@ const troopData={
 cavalry:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
 T3:{wood:120,iron:100,gold:8,wheat:0},
-T4:{wood:800,iron:600,gold:400,wheat:0}
+T4:{wood:800,iron:600,gold:400,wheat:0},
+T5:{wood:2000,iron:1500,gold:1500,wheat:0}
 },
 
 archer:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
 T3:{wood:0,iron:136,gold:8,wheat:0},
-T4:{wood:0,iron:960,gold:400,wheat:0}
+T4:{wood:0,iron:960,gold:400,wheat:0},
+T5:{wood:0,iron:2400,gold:1500,wheat:0}
 },
 
 infantry:{
 T1:{wood:0,iron:0,gold:0,wheat:160},
 T3:{wood:192,iron:0,gold:8,wheat:0},
-T4:{wood:1280,iron:0,gold:400,wheat:0}
+T4:{wood:1280,iron:0,gold:400,wheat:0},
+T5:{wood:3200,iron:0,gold:1500,wheat:0}
 }
 
 };
 
-// مقدار پاور هر نیرو؛ برای سواره، کماندار و پیاده یکسان است.
 const powerPerTier={
 T1:2,
 T2:8,
@@ -885,8 +882,6 @@ wheat:unit.wheat*discount
 
 }
 
-/* محاسبه نرخ تسریع هر نیرو از روی اطلاعات مبنا */
-
 function getSpeedPerUnit(){
 
 const baseQuantity=getNumber("baseQuantity");
@@ -898,8 +893,6 @@ if(baseQuantity===null||baseQuantity<=0||baseSpeed===null)return null;
 return baseSpeed/baseQuantity;
 
 }
-
-/* محاسبه منابع و تسریع تعداد نهایی نیرو */
 
 function calculateTroops(){
 
@@ -988,8 +981,6 @@ mode==="alliance"
 result.classList.remove("hidden");
 
 }
-
-/* محاسبه حداکثر ظرفیت ساخت با توجه به موجودی */
 
 function calculateCapacity(){
 
@@ -1165,7 +1156,6 @@ return available===null?"وارد نشده":fmt(available-used);
 
 }
 
-/* محاسبه تعداد نیرو و منابع لازم بر اساس پاور هدف */
 function calculatePowerTarget(){
 
 const result=document.getElementById("powerTargetResult");
@@ -1228,8 +1218,6 @@ function refresh(){
 calculateTroopsAndCapacity();
 
 }
-
-/* افزودن آیتم به بخش موجودی */
 
 function addItem(){
 
@@ -1345,8 +1333,6 @@ box.append(heading,amount);
 document.getElementById("inventoryResults").appendChild(box);
 
 }
-
-/* محاسبه مجموع آیتم‌های موجودی */
 
 function calculateInventory(){
 
@@ -1473,8 +1459,6 @@ result.innerHTML='<div class="message">هنوز آیتمی اضافه نشده �
 }
 
 }
-
-/* اجرای اولیه */
 
 setupNumberInputs();
 
