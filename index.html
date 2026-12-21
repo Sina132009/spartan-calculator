@@ -1900,9 +1900,12 @@ cumulativeStart=addCalendarDays(cumulativeStart,11);
 cumulativeIndex++;
 }
 
-// گنج: هر گنج ۷ روز فعال است و پس از آن ۵ روز وقفه؛
-// ترتیب چرخه پیاده، سواره، کمان است و دوباره تکرار می‌شود.
-let treasureStart=CALENDAR_START_ISO;
+// گنج: ۲ دی ۱۴۰۵ آخرین روز گنج پیاده است.
+// بنابراین گنج پیاده از ۲۶ آذر آغاز شده، ۷ روز ادامه دارد؛
+// سپس ۵ روز وقفه و از ۸ دی گنج سواره شروع می‌شود.
+// ترتیب چرخه پیاده، سواره، کمان است و هر ۱۲ روز تکرار می‌شود.
+const TREASURE_FIRST_START_ISO=addCalendarDays(CALENDAR_START_ISO,-6);
+let treasureStart=TREASURE_FIRST_START_ISO;
 let treasureIndex=0;
 while(treasureStart<=CALENDAR_END_ISO){
 const phase=treasureCycle[treasureIndex%treasureCycle.length];
@@ -1921,12 +1924,12 @@ return spartanCalendarEvents.filter(event=>iso>=event.start&&iso<=event.end);
 
 function calendarTreasureBreakForDate(iso){
 if(iso<CALENDAR_START_ISO||iso>CALENDAR_END_ISO)return null;
-const elapsed=calendarDayDifference(CALENDAR_START_ISO,iso);
+const elapsed=calendarDayDifference(TREASURE_FIRST_START_ISO,iso);
 const cycleIndex=Math.floor(elapsed/12);
-const dayInCycle=elapsed%12;
+const dayInCycle=((elapsed%12)+12)%12;
 if(dayInCycle<7)return null;
 
-const currentStart=addCalendarDays(CALENDAR_START_ISO,cycleIndex*12);
+const currentStart=addCalendarDays(TREASURE_FIRST_START_ISO,cycleIndex*12);
 const breakStart=addCalendarDays(currentStart,7);
 const breakEnd=addCalendarDays(currentStart,11);
 const nextStart=addCalendarDays(currentStart,12);
